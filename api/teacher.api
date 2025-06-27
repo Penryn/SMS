@@ -1,40 +1,40 @@
 syntax = "v1"
 
 
-type GetTeacherReq struct {
+type GetTeacherReq   {
     ID int64 `json:"id"` // 教师ID
 }
 
-type GetTeacherCourseReq struct {
+type GetTeacherCourseReq   {
     TeacherID int64 `json:"teacher_id"` // 教师ID
     Year      int64 `json:"year,optional"`     // 学年
     Semester  int64 `json:"semester,optional"` // 学期
 }
 
-type GetStudentReq struct {
+type GetStudentReq   {
     TeacherID int64 `json:"teacher_id"` // 教师ID
     StudentID string `json:"student_id"` // 学生ID
 }
 
-type GetCourseStudentListReq struct {
+type GetCourseStudentListReq   {
     TeacherID   int64 `json:"teacher_id"` // 教师ID
     CourseID    int64 `json:"course_id"` // 课程ID
     Year        int64 `json:"year,optional"`     // 学年
     Semester    int64 `json:"semester,optional"` // 学期
 }
 
-type SetStudentScoreReq struct {
+type SetStudentScoreReq   {
     TeacherID int64   `json:"teacher_id"` // 教师ID
     StudentID string  `json:"student_id"` // 学生ID
     CourseID  int64   `json:"course_id"`  // 课程ID
     Score     float64 `json:"score"`      // 成绩
 }
 
-type GetCourseAvgScoreReq struct {
+type GetCourseAvgScoreReq   {
     TeacherID int64 `json:"teacher_id"` // 教师ID
 }
 
-type GetCourseRankReq struct {
+type GetCourseRankReq   {
     TeacherID int64 `json:"teacher_id"` // 教师ID
     CourseID  int64 `json:"course_id"`  // 课程ID
     Year      int64 `json:"year"`     // 学年
@@ -42,7 +42,7 @@ type GetCourseRankReq struct {
 }
 
 
-type GetTeacherResp struct {
+type GetTeacherResp   {
     ID         int64  `json:"id"`          // 主键ID
     TeacherID  string `json:"teacher_id"`  // 工号
     Name       string `json:"name"`        // 姓名
@@ -53,7 +53,7 @@ type GetTeacherResp struct {
     IsAdmin    bool   `json:"is_admin"`    // 是否管理员
 }
 
-type GetStudentResp struct {
+type GetStudentResp   {
     ID           int64   `json:"id"`            // 学生ID
     StudentID    string  `json:"student_id"`    // 学号
     Name         string  `json:"name"`          // 姓名
@@ -65,11 +65,11 @@ type GetStudentResp struct {
     TotalCredits float64 `json:"total_credits"` // 已修总学分
 }
 
-type GetCourseResp struct {
+type GetCourseResp   {
     Courses []CourseList `json:"courses"` // 课程列表
 }
 
-type CourseList struct {
+type CourseList   {
     CourseID   int64   `json:"course_id"`    // 课程ID
     CourseName string  `json:"course_name"`  // 课程名称
     Credits    float64 `json:"credits"`      // 学分
@@ -82,27 +82,27 @@ type CourseList struct {
 
 
 
-type TeacherList struct {
+type TeacherList   {
     TeacherID   int64  `json:"teacher_id"`   // 教师ID
     TeacherName string `json:"teacher_name"` // 教师姓名
 }
 
-type GetCourseStudentListResp struct {
+type GetCourseStudentListResp   {
     Students []GetStudentResp `json:"students"` // 学生列表
 }
 
-type GetTeacherCourseAvgScoreResp struct {
+type GetTeacherCourseAvgScoreResp   {
     CourseName string  `json:"course_name"` // 课程名称
     ClassName  string  `json:"class_name"`  // 班级名称
     SchoolYear int64   `json:"school_year"` // 学年
     AvgScore   float64 `json:"avg_score"`   // 平均成绩
 }
 
-type GetCourseRankResp struct {
+type GetCourseRankResp   {
     Rank []CourseRank `json:"rank"` // 课程成绩排名
 }
 
-type CourseRank struct {
+type CourseRank   {
     CourseID    int64   `json:"course_id"`    // 课程ID
     CourseName  string  `json:"course_name"`  // 课程名称
     Score       float64 `json:"score"`        // 成绩

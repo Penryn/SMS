@@ -1,6 +1,6 @@
 syntax = "v1"
 
-type UpdateStudentReq struct {
+type UpdateStudentReq   {
     ID      int64 `json:"id"`               // 学生ID 用来指定要更新的学生
     Name    string `json:"name"`            // 姓名
     Gender  string `json:"gender"`          // 性别
@@ -8,29 +8,29 @@ type UpdateStudentReq struct {
     CityID  int64 `json:"city_id"`          // 城市ID
 }
 
-type GetStudentReq struct {
+type GetStudentReq   {
     ID int64 `json:"id"` // 学生ID
 }
 
-type GetStudentScoreReq struct {
+type GetStudentScoreReq   {
     ID      int64 `json:"id"`       // 学生ID
     Year    int64 `json:"year,optional"`     // 学年
 }
 
-type GetClassCourseReq struct {
+type GetClassCourseReq   {
     ClassID int64 `json:"class_id"` // 班级ID
     Year    int64 `json:"year,optional"` // 学年
     Semester int64 `json:"semester,optional"` // 学期
     StudentID string `json:"student_id"` // 学生ID 如果传了代表查询该学生的可选课程
 }
 
-type GetTeacherCourseReq struct {
+type GetTeacherCourseReq   {
     TeacherID int64 `json:"teacher_id"` // 教师ID
     Year      int64 `json:"year,optional"`     // 学年
     Semester  int64 `json:"semester,optional"` // 学期
 }
 
-type SelectCourseReq struct {
+type SelectCourseReq   {
     StudentID string `json:"student_id"` // 学生ID
     CourseID  int64  `json:"course_id"`  // 课程ID
 }
@@ -38,7 +38,7 @@ type SelectCourseReq struct {
 
 
 
-type GetStudentResp struct {
+type GetStudentResp   {
     ID           int64   `json:"id"`            // 学生ID
     StudentID    string  `json:"student_id"`    // 学号
     Name         string  `json:"name"`          // 姓名
@@ -50,11 +50,11 @@ type GetStudentResp struct {
     TotalCredits float64 `json:"total_credits"` // 已修总学分
 }
 
-type GetStudentScoreResp struct {
+type GetStudentScoreResp   {
     Scores  []ScoreList `json:"scores"`  // 成绩列表
 }
 
-type ScoreList struct {
+type ScoreList   {
     CourseID        int64   `json:"course_id"`          // 课程ID
     CourceName      string  `json:"course_name"`        // 课程名称
     Score           float64 `json:"score"`              // 成绩
@@ -62,11 +62,11 @@ type ScoreList struct {
     RetakeRequired  bool    `json:"retake_required"`    // 是否需要重修
 }
 
-type GetCourseResp struct {
+type GetCourseResp   {
     Courses []CourseList `json:"courses"` // 课程列表
 }
 
-type CourseList struct {
+type CourseList   {
     CourseID   int64   `json:"course_id"`    // 课程ID
     CourseName string  `json:"course_name"`  // 课程名称
     Credits    float64 `json:"credits"`      // 学分
@@ -79,7 +79,7 @@ type CourseList struct {
 
 
 
-type TeacherList struct {
+type TeacherList   {
     TeacherID   int64  `json:"teacher_id"`   // 教师ID
     TeacherName string `json:"teacher_name"` // 教师姓名
 }
