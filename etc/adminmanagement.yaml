@@ -1,0 +1,11 @@
+Name: AdminManagement
+Host: 0.0.0.0
+Port: 8888
+
+GaussConf:
+  Host: "101.126.88.138"
+  Port:
+  User: "gaussdb"
+  Pass: ""
+  DBName: ""
+  DSN: "host=%s user=%s password=%s dbname=%s port=%d sslmode=disable TimeZone=Asia/Shanghai"

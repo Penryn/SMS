@@ -1,0 +1,27 @@
+package admin
+
+import (
+	"StudentManagement/internal/logic/admin"
+	"StudentManagement/internal/svc"
+	"StudentManagement/internal/types"
+	"github.com/zeromicro/go-zero/rest/httpx"
+	"net/http"
+)
+
+// 获取每门课程平均成绩接口
+func GetAvgScoreHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		var req types.GetAvgScoreReq
+		if err := httpx.Parse(r, &req); err != nil {
+			httpx.ErrorCtx(r.Context(), w, err)
+			return
+		}
+		l := admin.NewGetAvgScoreLogic(r.Context(), svcCtx)
+		resp, err := l.GetAvgScore(&req)
+		if err != nil {
+			httpx.ErrorCtx(r.Context(), w, err)
+		} else {
+			httpx.OkJsonCtx(r.Context(), w, resp)
+		}
+	}
+}
