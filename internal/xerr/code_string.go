@@ -11,15 +11,22 @@ func _() {
 	_ = x[ErrSuccess-0]
 	_ = x[ErrUnknown-100001]
 	_ = x[ErrParam-100002]
+	_ = x[ErrUserNotFound-200001]
+	_ = x[ErrUserPasswordIncorrect-200002]
+	_ = x[ErrUserAlreadyExists-200003]
+	_ = x[ErrUserNotLogin-200004]
+	_ = x[ErrUserPermissionDenied-200005]
 }
 
 const (
 	_Code_name_0 = "Success"
 	_Code_name_1 = "服务异常参数错误"
+	_Code_name_2 = "用户不存在用户密码错误用户已存在用户未登录用户权限不足"
 )
 
 var (
 	_Code_index_1 = [...]uint8{0, 12, 24}
+	_Code_index_2 = [...]uint8{0, 15, 33, 48, 63, 81}
 )
 
 func (i Code) String() string {
@@ -29,6 +36,9 @@ func (i Code) String() string {
 	case 100001 <= i && i <= 100002:
 		i -= 100001
 		return _Code_name_1[_Code_index_1[i]:_Code_index_1[i+1]]
+	case 200001 <= i && i <= 200005:
+		i -= 200001
+		return _Code_name_2[_Code_index_2[i]:_Code_index_2[i+1]]
 	default:
 		return "Code(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
