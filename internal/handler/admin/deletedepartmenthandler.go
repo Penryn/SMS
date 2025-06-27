@@ -1,11 +1,12 @@
 package admin
 
 import (
+	"net/http"
+
 	"StudentManagement/internal/logic/admin"
 	"StudentManagement/internal/svc"
 	"StudentManagement/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"net/http"
 )
 
 // 删除部门接口
@@ -16,6 +17,7 @@ func DeleteDepartmentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+
 		l := admin.NewDeleteDepartmentLogic(r.Context(), svcCtx)
 		err := l.DeleteDepartment(&req)
 		if err != nil {

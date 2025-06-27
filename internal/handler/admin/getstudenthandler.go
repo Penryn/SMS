@@ -1,21 +1,23 @@
 package admin
 
 import (
+	"net/http"
+
 	"StudentManagement/internal/logic/admin"
 	"StudentManagement/internal/svc"
 	"StudentManagement/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"net/http"
 )
 
 // 获取学生信息接口
 func GetStudentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.GetStudentReq
+		var req types.GetStudentByAdminReq
 		if err := httpx.Parse(r, &req); err != nil {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+
 		l := admin.NewGetStudentLogic(r.Context(), svcCtx)
 		resp, err := l.GetStudent(&req)
 		if err != nil {

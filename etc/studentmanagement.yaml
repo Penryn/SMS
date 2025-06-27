@@ -1,10 +1,10 @@
-Name: AdminManagement
+Name: StudentManagement
 Host: 0.0.0.0
 Port: 8888
 
 GaussConf:
-  Host: "101.126.88.138"
-  Port:
+  Host: ""
+  Port: 5432
   User: "gaussdb"
   Pass: ""
   DBName: ""

@@ -1,11 +1,12 @@
 package admin
 
 import (
+	"net/http"
+
 	"StudentManagement/internal/logic/admin"
 	"StudentManagement/internal/svc"
 	"StudentManagement/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"net/http"
 )
 
 // 各生源地招收学生数量
@@ -16,6 +17,7 @@ func GetCityStudentCountHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+
 		l := admin.NewGetCityStudentCountLogic(r.Context(), svcCtx)
 		resp, err := l.GetCityStudentCount(&req)
 		if err != nil {

@@ -96,7 +96,7 @@ type CreateStudentReq {
 	ClassID   int64  `json:"class_id"` // 班级ID
 }
 
-type UpdateStudentReq {
+type UpdateStudentByAdminReq {
 	AdminID int64  `json:"admin_id"` // 管理员ID
 	ID      int64  `json:"id"` // 学生表主键
 	Name    string `json:"name"` // 姓名
@@ -106,7 +106,7 @@ type UpdateStudentReq {
 	ClassID int64  `json:"class_id"` // 班级ID
 }
 
-type GetStudentReq {
+type GetStudentByAdminReq {
 	AdminID int64 `json:"admin_id"` // 管理员ID
 	ID      int64 `json:"id"` // 学生表主键
 }
@@ -135,7 +135,7 @@ type GetStudentListResp {
 	List []StudentListItem `json:"list"` // 学生列表
 }
 
-type GetStudentResp {
+type GetStudentByAdminResp {
 	ID        int64  `json:"id"` // 学生表主键
 	StudentID string `json:"student_id"` // 学号
 	Name      string `json:"name"` // 姓名
@@ -169,7 +169,7 @@ type UpdateTeacherReq {
 	IsAdmin bool   `json:"is_admin"` // 是否管理员
 }
 
-type GetTeacherReq {
+type GetTeacherByAdminReq {
 	AdminID int64 `json:"admin_id"` // 管理员ID
 	ID      int64 `json:"id"` // 教师表主键
 }
@@ -198,7 +198,7 @@ type GetTeacherListResp {
 	List []TeacherListItem `json:"list"` // 教师列表
 }
 
-type GetTeacherResp {
+type GetTeacherByAdminResp {
 	ID        int64  `json:"id"` // 教师表主键
 	TeacherID string `json:"teacher_id"` // 教师工号
 	Name      string `json:"name"` // 姓名
@@ -277,7 +277,7 @@ type GetCourseListResp {
 	List []CourseListItem `json:"list"` // 课程列表
 }
 
-type GetCourseResp {
+type GetCourseByAdminResp {
 	ID         int64   `json:"id"` // 课程ID
 	Name       string  `json:"name"` // 课程名称
 	SchoolYear int     `json:"school_year"` // 开课年份
@@ -517,169 +517,169 @@ type GetCityGpaTopTenCountResp {
 	prefix:    /api
 	responder: RESTful
 )
-service AdminManagement {
+service StudentManagement {
 	@doc "创建部门接口"
 	@handler CreateDepartment
-	post /department (CreateDepartmentReq)
+	post /admin/department (CreateDepartmentReq)
 
 	@doc "更新部门接口"
 	@handler UpdateDepartment
-	put /department (UpdateDepartmentReq)
+	put /admin/department (UpdateDepartmentReq)
 
 	@doc "获取部门信息接口"
 	@handler GetDepartment
-	get /department (GetDepartmentReq) returns (GetDepartmentResp)
+	get /admin/department (GetDepartmentReq) returns (GetDepartmentResp)
 
 	@doc "获取部门列表接口"
 	@handler GetDepartmentList
-	get /departments (GetDepartmentListReq) returns (GetDepartmentListResp)
+	get /admin/departments (GetDepartmentListReq) returns (GetDepartmentListResp)
 
 	@doc "删除部门接口"
 	@handler DeleteDepartment
-	delete /department (DeleteDepartmentReq)
+	delete /admin/department (DeleteDepartmentReq)
 
 	@doc "创建班级接口"
 	@handler CreateClass
-	post /class (CreateClassReq)
+	post /admin/class (CreateClassReq)
 
 	@doc "更新班级接口"
 	@handler UpdateClass
-	put /class (UpdateClassReq)
+	put /admin/class (UpdateClassReq)
 
 	@doc "获取班级信息接口"
 	@handler GetClass
-	get /class (GetClassReq) returns (GetClassResp)
+	get /admin/class (GetClassReq) returns (GetClassResp)
 
 	@doc "获取班级列表接口"
 	@handler GetClassList
-	get /classes (GetClassListReq) returns (GetClassListResp)
+	get /admin/classes (GetClassListReq) returns (GetClassListResp)
 
 	@doc "删除班级接口"
 	@handler DeleteClass
-	delete /class (DeleteClassReq)
+	delete /admin/class (DeleteClassReq)
 
 	@doc "创建学生接口"
 	@handler CreateStudent
-	post /student (CreateStudentReq)
+	post /admin/student (CreateStudentReq)
 
 	@doc "更新学生接口"
 	@handler UpdateStudent
-	put /student (UpdateStudentReq)
+	put /admin/student (UpdateStudentByAdminReq)
 
 	@doc "获取学生信息接口"
 	@handler GetStudent
-	get /student (GetStudentReq) returns (GetStudentResp)
+	get /admin/student (GetStudentByAdminReq) returns (GetStudentByAdminResp)
 
 	@doc "获取学生列表接口"
 	@handler GetStudentList
-	get /students (GetStudentListReq) returns (GetStudentListResp)
+	get /admin/students (GetStudentListReq) returns (GetStudentListResp)
 
 	@doc "删除学生接口"
 	@handler DeleteStudent
-	delete /student (DeleteStudentReq)
+	delete /admin/student (DeleteStudentReq)
 
 	@doc "创建教师接口"
 	@handler CreateTeacher
-	post /teacher (CreateTeacherReq)
+	post /admin/teacher (CreateTeacherReq)
 
 	@doc "更新教师接口"
 	@handler UpdateTeacher
-	put /teacher (UpdateTeacherReq)
+	put /admin/teacher (UpdateTeacherReq)
 
 	@doc "获取教师信息接口"
 	@handler GetTeacher
-	get /teacher (GetTeacherReq) returns (GetTeacherResp)
+	get /admin/teacher (GetTeacherByAdminReq) returns (GetTeacherByAdminResp)
 
 	@doc "获取教师列表接口"
 	@handler GetTeacherList
-	get /teachers (GetTeacherListReq) returns (GetTeacherListResp)
+	get /admin/teachers (GetTeacherListReq) returns (GetTeacherListResp)
 
 	@doc "删除教师接口"
 	@handler DeleteTeacher
-	delete /teacher (DeleteTeacherReq)
+	delete /admin/teacher (DeleteTeacherReq)
 
 	@doc "创建课程接口"
 	@handler CreateCourse
-	post /course (CreateCourseReq)
+	post /admin/course (CreateCourseReq)
 
 	@doc "更新课程接口"
 	@handler UpdateCourse
-	put /course (UpdateCourseReq)
+	put /admin/course (UpdateCourseReq)
 
 	@doc "获取课程信息接口"
 	@handler GetCourse
-	get /course (GetCourseReq) returns (GetCourseResp)
+	get /admin/course (GetCourseReq) returns (GetCourseByAdminResp)
 
 	@doc "获取课程列表接口"
 	@handler GetCourseList
-	get /courses (GetCourseListReq) returns (GetCourseListResp)
+	get /admin/courses (GetCourseListReq) returns (GetCourseListResp)
 
 	@doc "删除课程接口"
 	@handler DeleteCourse
-	delete /course (DeleteCourseReq)
+	delete /admin/course (DeleteCourseReq)
 
 	@doc "创建授课接口"
 	@handler CreateTeaching
-	post /teaching (CreateTeachingReq)
+	post /admin/teaching (CreateTeachingReq)
 
 	@doc "更新授课接口"
 	@handler UpdateTeaching
-	put /teaching (UpdateTeachingReq)
+	put /admin/teaching (UpdateTeachingReq)
 
 	@doc "获取授课信息接口"
 	@handler GetTeaching
-	get /teaching (GetTeachingReq) returns (GetTeachingResp)
+	get /admin/teaching (GetTeachingReq) returns (GetTeachingResp)
 
 	@doc "获取授课列表接口"
 	@handler GetTeachingList
-	get /teachings (GetTeachingListReq) returns (GetTeachingListResp)
+	get /admin/teachings (GetTeachingListReq) returns (GetTeachingListResp)
 
 	@doc "删除授课接口"
 	@handler DeleteTeaching
-	delete /teaching (DeleteTeachingReq)
+	delete /admin/teaching (DeleteTeachingReq)
 
 	@doc "获取省份列表接口"
 	@handler GetProvinceList
-	get /provinces (GetProvinceListReq) returns (GetProvinceListResp)
+	get /admin/provinces (GetProvinceListReq) returns (GetProvinceListResp)
 
 	@doc "获取城市列表接口"
 	@handler GetCityList
-	get /cities (GetCityListReq) returns (GetCityListResp)
+	get /admin/cities (GetCityListReq) returns (GetCityListResp)
 
 	@doc "获取课程分数分布接口"
 	@handler GetCourseScoreDistribution
-	get /course/score/distribution (GetCourseScoreDistributionReq) returns (GetCourseScoreDistributionResp)
+	get /admin/course/score/distribution (GetCourseScoreDistributionReq) returns (GetCourseScoreDistributionResp)
 
 	@doc "获取GPA排名接口"
 	@handler GetDepartmentGpaRank
-	get /department/gpa/rank (GetGpaRankReq) returns (GetGPARankResp)
+	get /admin/department/gpa/rank (GetGpaRankReq) returns (GetGPARankResp)
 
 	@doc "获取每门课程平均成绩接口"
 	@handler GetAvgScore
-	get /avg/score (GetAvgScoreReq) returns (GetAvgScoreResp)
+	get /admin/avg/score (GetAvgScoreReq) returns (GetAvgScoreResp)
 
 	@doc "获取某学年某个相同课程名的课程的所有学生成绩总览"
 	@handler GetCourseAllStudentScore
-	get /course/student/score (GetCourseAllStudentScoreReq) returns (GetCourseAllStudentScoreResp)
+	get /admin/course/student/score (GetCourseAllStudentScoreReq) returns (GetCourseAllStudentScoreResp)
 
 	@doc "获取班级的课程列表"
 	@handler GetClassCourseList
-	get /class/course (GetClassCourseListReq) returns (GetCourseListResp)
+	get /admin/class/course (GetClassCourseListReq) returns (GetCourseListResp)
 
 	@doc "获取教师教授的课程列表"
 	@handler GetTeacherCourseList
-	get /teacher/course (GetTeacherCourseListReq) returns (GetCourseListResp)
+	get /admin/teacher/course (GetTeacherCourseListReq) returns (GetCourseListResp)
 
 	@doc "获取教师授课统计"
 	@handler GetTeacherStatistics
-	get /teacher/statistics (GetTeacherStatisticsReq) returns (GetTeacherStatisticsResp)
+	get /admin/teacher/statistics (GetTeacherStatisticsReq) returns (GetTeacherStatisticsResp)
 
 	@doc "各生源地招收学生数量"
 	@handler GetCityStudentCount
-	get /city/student/count (GetCityStudentCountReq) returns (GetCityStudentCountResp)
+	get /admin/city/student/count (GetCityStudentCountReq) returns (GetCityStudentCountResp)
 
 	@doc "获取各生源地在各专业绩点前十的数量"
 	@handler GetCityGpaTopTenCount
-	get /city/gpa/top/ten/count (GetCityGpaTopTenCountReq) returns (GetCityGpaTopTenCountResp)
+	get /admin/city/gpa/top/ten/count (GetCityGpaTopTenCountReq) returns (GetCityGpaTopTenCountResp)
 }
 

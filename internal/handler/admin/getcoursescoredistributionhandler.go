@@ -1,11 +1,12 @@
 package admin
 
 import (
+	"net/http"
+
 	"StudentManagement/internal/logic/admin"
 	"StudentManagement/internal/svc"
 	"StudentManagement/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"net/http"
 )
 
 // 获取课程分数分布接口
@@ -16,6 +17,7 @@ func GetCourseScoreDistributionHandler(svcCtx *svc.ServiceContext) http.HandlerF
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+
 		l := admin.NewGetCourseScoreDistributionLogic(r.Context(), svcCtx)
 		resp, err := l.GetCourseScoreDistribution(&req)
 		if err != nil {

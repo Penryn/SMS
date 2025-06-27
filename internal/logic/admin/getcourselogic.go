@@ -24,7 +24,7 @@ func NewGetCourseLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetCour
 	}
 }
 
-func (l *GetCourseLogic) GetCourse(req *types.GetCourseReq) (resp *types.GetCourseResp, err error) {
+func (l *GetCourseLogic) GetCourse(req *types.GetCourseReq) (resp *types.GetCourseByAdminResp, err error) {
 	// todo: add your logic here and delete this line
 
 	return

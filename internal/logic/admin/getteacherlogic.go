@@ -24,7 +24,7 @@ func NewGetTeacherLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetTea
 	}
 }
 
-func (l *GetTeacherLogic) GetTeacher(req *types.GetTeacherReq) (resp *types.GetTeacherResp, err error) {
+func (l *GetTeacherLogic) GetTeacher(req *types.GetTeacherByAdminReq) (resp *types.GetTeacherByAdminResp, err error) {
 	// todo: add your logic here and delete this line
 
 	return

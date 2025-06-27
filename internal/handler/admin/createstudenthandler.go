@@ -1,11 +1,12 @@
 package admin
 
 import (
+	"net/http"
+
 	"StudentManagement/internal/logic/admin"
 	"StudentManagement/internal/svc"
 	"StudentManagement/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"net/http"
 )
 
 // 创建学生接口
@@ -16,6 +17,7 @@ func CreateStudentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+
 		l := admin.NewCreateStudentLogic(r.Context(), svcCtx)
 		err := l.CreateStudent(&req)
 		if err != nil {

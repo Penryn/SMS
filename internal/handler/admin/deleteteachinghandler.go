@@ -1,11 +1,12 @@
 package admin
 
 import (
+	"net/http"
+
 	"StudentManagement/internal/logic/admin"
 	"StudentManagement/internal/svc"
 	"StudentManagement/internal/types"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"net/http"
 )
 
 // 删除授课接口
@@ -16,6 +17,7 @@ func DeleteTeachingHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			httpx.ErrorCtx(r.Context(), w, err)
 			return
 		}
+
 		l := admin.NewDeleteTeachingLogic(r.Context(), svcCtx)
 		err := l.DeleteTeaching(&req)
 		if err != nil {

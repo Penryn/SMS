@@ -84,9 +84,6 @@ type TeacherList   {
     TeacherName string `json:"teacher_name"` // 教师姓名
 }
 
-
-
-
 @server(
     group: student
     prefix: /api
@@ -95,25 +92,27 @@ type TeacherList   {
 service StudentManagement {
     @doc "修改学生信息接口"
     @handler UpdateStudent
-    put /info (UpdateStudentReq)
+    put /student/info (UpdateStudentReq)
 
     @doc "获取学生信息接口"
     @handler GetStudent
-    get /info (GetStudentReq) returns (GetStudentResp)
+    get /student/info (GetStudentReq) returns (GetStudentResp)
 
     @doc "获取学生课程成绩接口"
     @handler GetStudentScore
-    get /score (GetStudentScoreReq) returns (GetStudentScoreResp)
+    get /student/score (GetStudentScoreReq) returns (GetStudentScoreResp)
 
     @doc "获取班级课程列表接口"
     @handler GetClassCourse
-    get /class/course (GetClassCourseReq) returns (GetCourseResp)
+    get /student/class/course (GetClassCourseReq) returns (GetCourseResp)
 
     @doc "获取教师课程列表接口"
     @handler GetTeacherCourse
-    get /teacher/course (GetTeacherCourseReq) returns (GetCourseResp)
+    get /student/teacher/course (GetTeacherCourseReq) returns (GetCourseResp)
 
     @doc "学生选课接口"
     @handler SelectCourse
-    post /course/select (SelectCourseReq)
+    post /student/course/select (SelectCourseReq)
 }
+
+

@@ -24,7 +24,7 @@ func NewUpdateStudentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Upd
 	}
 }
 
-func (l *UpdateStudentLogic) UpdateStudent(req *types.UpdateStudentReq) error {
+func (l *UpdateStudentLogic) UpdateStudent(req *types.UpdateStudentByAdminReq) error {
 	// todo: add your logic here and delete this line
 
 	return nil
