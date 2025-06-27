@@ -1,0 +1,152 @@
+syntax = "v1"
+
+
+type GetTeacherReq struct {
+    ID int64 `json:"id"` // 教师ID
+}
+
+type GetTeacherCourseReq struct {
+    TeacherID int64 `json:"teacher_id"` // 教师ID
+    Year      int64 `json:"year,optional"`     // 学年
+    Semester  int64 `json:"semester,optional"` // 学期
+}
+
+type GetStudentReq struct {
+    TeacherID int64 `json:"teacher_id"` // 教师ID
+    StudentID string `json:"student_id"` // 学生ID
+}
+
+type GetCourseStudentListReq struct {
+    TeacherID   int64 `json:"teacher_id"` // 教师ID
+    CourseID    int64 `json:"course_id"` // 课程ID
+    Year        int64 `json:"year,optional"`     // 学年
+    Semester    int64 `json:"semester,optional"` // 学期
+}
+
+type SetStudentScoreReq struct {
+    TeacherID int64   `json:"teacher_id"` // 教师ID
+    StudentID string  `json:"student_id"` // 学生ID
+    CourseID  int64   `json:"course_id"`  // 课程ID
+    Score     float64 `json:"score"`      // 成绩
+}
+
+type GetCourseAvgScoreReq struct {
+    TeacherID int64 `json:"teacher_id"` // 教师ID
+}
+
+type GetCourseRankReq struct {
+    TeacherID int64 `json:"teacher_id"` // 教师ID
+    CourseID  int64 `json:"course_id"`  // 课程ID
+    Year      int64 `json:"year"`     // 学年
+    Semester  int64 `json:"semester"` // 学期
+}
+
+
+type GetTeacherResp struct {
+    ID         int64  `json:"id"`          // 主键ID
+    TeacherID  string `json:"teacher_id"`  // 工号
+    Name       string `json:"name"`        // 姓名
+    Gender     string `json:"gender"`      // 性别
+    Age        int    `json:"age"`         // 年龄
+    Title      string `json:"title"`       // 职称
+    Phone      string `json:"phone"`       // 电话
+    IsAdmin    bool   `json:"is_admin"`    // 是否管理员
+}
+
+type GetStudentResp struct {
+    ID           int64   `json:"id"`            // 学生ID
+    StudentID    string  `json:"student_id"`    // 学号
+    Name         string  `json:"name"`          // 姓名
+    Gender       string  `json:"gender"`        // 性别
+    Age          int64   `json:"age"`           // 年龄
+    CityID       int64   `json:"city_id"`       // 生源地城市编号
+    ClassID      int64   `json:"class_id"`      // 所属班级编号
+    GPA          float64 `json:"gpa"`           // 学生平均绩点
+    TotalCredits float64 `json:"total_credits"` // 已修总学分
+}
+
+type GetCourseResp struct {
+    Courses []CourseList `json:"courses"` // 课程列表
+}
+
+type CourseList struct {
+    CourseID   int64   `json:"course_id"`    // 课程ID
+    CourseName string  `json:"course_name"`  // 课程名称
+    Credits    float64 `json:"credits"`      // 学分
+    Year       int64   `json:"year"`         // 学年
+    Semester   int64   `json:"semester"`     // 学期
+    Hours      int64   `json:"hours"`        // 课时
+    ExamType   string  `json:"exam_type"`    // 考试类型 1:考试 2:考查
+    Teachers   []TeacherList `json:"teachers"` // 教师列表
+}
+
+
+
+type TeacherList struct {
+    TeacherID   int64  `json:"teacher_id"`   // 教师ID
+    TeacherName string `json:"teacher_name"` // 教师姓名
+}
+
+type GetCourseStudentListResp struct {
+    Students []GetStudentResp `json:"students"` // 学生列表
+}
+
+type GetTeacherCourseAvgScoreResp struct {
+    CourseName string  `json:"course_name"` // 课程名称
+    ClassName  string  `json:"class_name"`  // 班级名称
+    SchoolYear int64   `json:"school_year"` // 学年
+    AvgScore   float64 `json:"avg_score"`   // 平均成绩
+}
+
+type GetCourseRankResp struct {
+    Rank []CourseRank `json:"rank"` // 课程成绩排名
+}
+
+type CourseRank struct {
+    CourseID    int64   `json:"course_id"`    // 课程ID
+    CourseName  string  `json:"course_name"`  // 课程名称
+    Score       float64 `json:"score"`        // 成绩
+    StudentID   string  `json:"student_id"`   // 学生ID
+    StudentName string  `json:"student_name"` // 学生姓名
+    ClassID     int64   `json:"class_id"`     // 班级ID
+    ClassName   string  `json:"class_name"`   // 班级名称
+    SchoolYear  int64   `json:"school_year"`  // 学年
+    Semester    int64   `json:"semester"`     // 学期
+    Rank        int64   `json:"rank"`         // 排名
+}
+
+
+@server(
+    group: teacher
+    prefix: /api
+    responder: RESTful
+)
+service TeacherManagement {
+    @doc "获取教师信息"
+    @handler GetTeacher
+    get /teacher (GetTeacherReq) returns (GetTeacherResp)
+
+    @doc "获取教师所授课程"
+    @handler GetTeacherCourse
+    get /teacher/course (GetTeacherCourseReq) returns (GetCourseResp)
+
+    @doc "获取教师所授课程下的学生信息"
+    @handler GetStudentByTeacher
+    get /teacher/student (GetStudentReq) returns (GetStudentResp)
+
+    @doc "获取教师所授课程下的学生列表"
+    @handler GetCourseStudentList
+    get /teacher/course/student (GetCourseStudentListReq)
+
+    @doc "设置学生成绩"
+    @handler SetStudentScore
+    post /teacher/course/student/score (SetStudentScoreReq)
+
+    @doc "获取教师所授课程平均成绩"
+    @handler GetCourseAvgScore
+    get /teacher/course/avgscore (GetCourseAvgScoreReq) returns (GetTeacherCourseAvgScoreResp)
+
+    @doc "获取教师所授课程成绩排名"
+    @handler GetCourseRank
+    get /teacher/course/rank (GetCourseRankReq) returns (GetCourseRankResp)
+}
