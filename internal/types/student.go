@@ -53,9 +53,9 @@ type SelectCourseReq struct {
 }
 
 type UpdateStudentReq struct {
-	ID     int64  `json:"id"`      // 学生ID 用来指定要更新的学生
-	Name   string `json:"name"`    // 姓名
-	Gender string `json:"gender"`  // 性别
-	Age    int64  `json:"age"`     // 年龄
-	CityID int64  `json:"city_id"` // 城市ID
+	ID     int64  `json:"id"`               // 学生ID 用来指定要更新的学生
+	Name   string `json:"name,optional"`    // 姓名
+	Gender string `json:"gender,optional"`  // 性别
+	Age    int64  `json:"age,optional"`     // 年龄
+	CityID int64  `json:"city_id,optional"` // 城市ID
 }
