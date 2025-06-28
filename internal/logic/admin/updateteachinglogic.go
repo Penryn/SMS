@@ -1,6 +1,8 @@
 package admin
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,18 @@ func NewUpdateTeachingLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Up
 }
 
 func (l *UpdateTeachingLogic) UpdateTeaching(req *types.UpdateTeachingReq) error {
-	// todo: add your logic here and delete this line
-
+	var teacher model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.AdminID).Scan(&teacher)
+	if teacher == (model.Teacher{}) {
+		return xerr.WithCode(xerr.ErrTeacherNotFound, "教师不存在")
+	}
+	if teacher.IsAdmin != true {
+		return xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
+	}
+	var teaching model.Teaching
+	err := l.svcCtx.DBConn.Raw("UPDATE teaching SET course_id = ?, teacher_id = ? WHERE id = ?", req.CourseID, req.TeacherID, req.ID).Scan(&teaching).Error
+	if err != nil {
+		return xerr.WithCode(xerr.ErrUnknown, "更新授课信息失败")
+	}
 	return nil
 }
