@@ -289,14 +289,15 @@
             "in": "query",
             "required": true,
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           {
             "name": "semester",
             "description": " 学期，可选",
             "in": "query",
             "required": true,
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           }
         ],
         "tags": [
@@ -697,7 +698,7 @@
     },
     "/api/admin/department/gpa/rank": {
       "get": {
-        "summary": "获取GPA排名接口",
+        "summary": "获取GPA排名接口(专业/班级)",
         "operationId": "GetDepartmentGpaRank",
         "responses": {
           "200": {
@@ -1095,14 +1096,15 @@
             "in": "query",
             "required": true,
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           {
             "name": "semester",
             "description": " 学期，可选",
             "in": "query",
             "required": true,
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           }
         ],
         "tags": [
@@ -1309,14 +1311,14 @@
             "name": "teacher_id",
             "description": " 教师工号，可选",
             "in": "query",
-            "required": true,
+            "required": false,
             "type": "string"
           },
           {
             "name": "course_id",
             "description": " 课程ID，可选",
             "in": "query",
-            "required": true,
+            "required": false,
             "type": "integer",
             "format": "int64"
           }
@@ -1678,63 +1680,9 @@
         ]
       }
     },
-    "/api/teacher/course/rank": {
-      "get": {
-        "summary": "获取教师所授课程成绩排名",
-        "operationId": "GetCourseRank",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/GetCourseRankResp"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "teacher_id",
-            "description": " 教师ID",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "course_id",
-            "description": " 课程ID",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "year",
-            "description": " 学年",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "semester",
-            "description": " 学期",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          }
-        ],
-        "tags": [
-          "teacher"
-        ],
-        "consumes": [
-          "multipart/form-data"
-        ]
-      }
-    },
     "/api/teacher/course/student": {
       "get": {
-        "summary": "获取教师所授课程下的学生列表",
+        "summary": "获取教师所授课程下的学生成绩列表",
         "operationId": "GetCourseStudentList",
         "responses": {
           "200": {
@@ -1758,22 +1706,6 @@
             "description": " 课程ID",
             "in": "query",
             "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "year",
-            "description": " 学年",
-            "in": "query",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "semester",
-            "description": " 学期",
-            "in": "query",
-            "required": false,
             "type": "integer",
             "format": "int64"
           }
@@ -1912,6 +1844,15 @@
           "type": "string",
           "description": " 课程名称"
         },
+        "class_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 所属班级ID"
+        },
+        "class_name": {
+          "type": "string",
+          "description": " 所属班级名称"
+        },
         "credits": {
           "type": "number",
           "format": "double",
@@ -1948,6 +1889,8 @@
       "required": [
         "course_id",
         "course_name",
+        "class_id",
+        "class_name",
         "credits",
         "school_year",
         "semester",
@@ -1968,12 +1911,21 @@
           "type": "string",
           "description": " 课程名称"
         },
+        "class_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 所属班级ID"
+        },
+        "class_name": {
+          "type": "string",
+          "description": " 所属班级名称"
+        },
         "credits": {
           "type": "number",
           "format": "double",
           "description": " 学分"
         },
-        "year": {
+        "school_year": {
           "type": "integer",
           "format": "int64",
           "description": " 学年"
@@ -2004,8 +1956,10 @@
       "required": [
         "course_id",
         "course_name",
+        "class_id",
+        "class_name",
         "credits",
-        "year",
+        "school_year",
         "semester",
         "hours",
         "exam_type",
@@ -2590,21 +2544,7 @@
         "gpa"
       ]
     },
-    "GetAvgScoreReq": {
-      "type": "object",
-      "properties": {
-        "admin_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 管理员ID"
-        }
-      },
-      "title": "GetAvgScoreReq",
-      "required": [
-        "admin_id"
-      ]
-    },
-    "GetAvgScoreResp": {
+    "GetAvgScoreItem": {
       "type": "object",
       "properties": {
         "course_id": {
@@ -2627,12 +2567,66 @@
           "description": " 平均成绩"
         }
       },
-      "title": "GetAvgScoreResp",
+      "title": "GetAvgScoreItem",
       "required": [
         "course_id",
         "course_name",
         "school_year",
         "avg_score"
+      ]
+    },
+    "GetAvgScoreReq": {
+      "type": "object",
+      "properties": {
+        "admin_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 管理员ID"
+        }
+      },
+      "title": "GetAvgScoreReq",
+      "required": [
+        "admin_id"
+      ]
+    },
+    "GetAvgScoreResp": {
+      "type": "object",
+      "properties": {
+        "avg_scores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GetAvgScoreItem"
+          },
+          "description": " 平均成绩列表"
+        }
+      },
+      "title": "GetAvgScoreResp",
+      "required": [
+        "avg_scores"
+      ]
+    },
+    "GetCityGpaTopTenCountItem": {
+      "type": "object",
+      "properties": {
+        "province_name": {
+          "type": "string",
+          "description": " 省份名称"
+        },
+        "department_name": {
+          "type": "string",
+          "description": " 专业名称"
+        },
+        "top_ten_count": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 前十名数量"
+        }
+      },
+      "title": "GetCityGpaTopTenCountItem",
+      "required": [
+        "province_name",
+        "department_name",
+        "top_ten_count"
       ]
     },
     "GetCityGpaTopTenCountReq": {
@@ -2652,25 +2646,17 @@
     "GetCityGpaTopTenCountResp": {
       "type": "object",
       "properties": {
-        "province_name": {
-          "type": "string",
-          "description": " 省份名称"
-        },
-        "department_name": {
-          "type": "string",
-          "description": " 专业名称"
-        },
-        "top_ten_count": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 前十名数量"
+        "list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GetCityGpaTopTenCountItem"
+          },
+          "description": " 各生源地在各专业绩点前十的数量列表"
         }
       },
       "title": "GetCityGpaTopTenCountResp",
       "required": [
-        "province_name",
-        "department_name",
-        "top_ten_count"
+        "list"
       ]
     },
     "GetCityListReq": {
@@ -2709,21 +2695,7 @@
         "cities"
       ]
     },
-    "GetCityStudentCountReq": {
-      "type": "object",
-      "properties": {
-        "admin_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 管理员ID"
-        }
-      },
-      "title": "GetCityStudentCountReq",
-      "required": [
-        "admin_id"
-      ]
-    },
-    "GetCityStudentCountResp": {
+    "GetCityStudentCountItem": {
       "type": "object",
       "properties": {
         "province_id": {
@@ -2750,13 +2722,43 @@
           "description": " 学生数量"
         }
       },
-      "title": "GetCityStudentCountResp",
+      "title": "GetCityStudentCountItem",
       "required": [
         "province_id",
         "province_name",
         "city_id",
         "city_name",
         "student_count"
+      ]
+    },
+    "GetCityStudentCountReq": {
+      "type": "object",
+      "properties": {
+        "admin_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 管理员ID"
+        }
+      },
+      "title": "GetCityStudentCountReq",
+      "required": [
+        "admin_id"
+      ]
+    },
+    "GetCityStudentCountResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GetCityStudentCountItem"
+          },
+          "description": " 各生源地学生数量列表"
+        }
+      },
+      "title": "GetCityStudentCountResp",
+      "required": [
+        "list"
       ]
     },
     "GetClassCourseListReq": {
@@ -2774,11 +2776,12 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学年，可选"
         },
         "semester": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 学期，可选"
         }
       },
@@ -3026,6 +3029,63 @@
         "courses"
       ]
     },
+    "GetCourseListItem": {
+      "type": "object",
+      "properties": {
+        "course_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "course_name": {
+          "type": "string"
+        },
+        "class_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "class_name": {
+          "type": "string"
+        },
+        "credits": {
+          "type": "number",
+          "format": "double"
+        },
+        "school_year": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "semester": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "hours": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "exam_type": {
+          "type": "string"
+        },
+        "teachers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TeacherItem"
+          }
+        }
+      },
+      "title": "GetCourseListItem",
+      "required": [
+        "course_id",
+        "course_name",
+        "class_id",
+        "class_name",
+        "credits",
+        "school_year",
+        "semester",
+        "hours",
+        "exam_type",
+        "teachers"
+      ]
+    },
     "GetCourseListReq": {
       "type": "object",
       "properties": {
@@ -3052,7 +3112,7 @@
         "list": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/CourseListItem"
+            "$ref": "#/definitions/GetCourseListItem"
           },
           "description": " 课程列表"
         }
@@ -3188,6 +3248,37 @@
         "distribution"
       ]
     },
+    "GetCourseStudentListItem": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "student_name": {
+          "type": "string"
+        },
+        "class_name": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number",
+          "format": "double"
+        },
+        "rank": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "GetCourseStudentListItem",
+      "required": [
+        "student_id",
+        "student_name",
+        "class_name",
+        "score",
+        "rank"
+      ]
+    },
     "GetCourseStudentListReq": {
       "type": "object",
       "properties": {
@@ -3200,16 +3291,6 @@
           "type": "integer",
           "format": "int64",
           "description": " 课程ID"
-        },
-        "year": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 学年"
-        },
-        "semester": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 学期"
         }
       },
       "title": "GetCourseStudentListReq",
@@ -3224,7 +3305,7 @@
         "students": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/GetStudentByTeacherResp"
+            "$ref": "#/definitions/GetCourseStudentListItem"
           },
           "description": " 学生列表"
         }
@@ -3509,7 +3590,7 @@
         },
         "age": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 年龄"
         },
         "city_id": {
@@ -3583,10 +3664,18 @@
           "format": "int64",
           "description": " 生源地城市编号"
         },
+        "city_name": {
+          "type": "string",
+          "description": " 生源地城市名称"
+        },
         "class_id": {
           "type": "integer",
           "format": "int64",
           "description": " 所属班级编号"
+        },
+        "class_name": {
+          "type": "string",
+          "description": " 所属班级名称"
         },
         "gpa": {
           "type": "number",
@@ -3607,7 +3696,9 @@
         "gender",
         "age",
         "city_id",
+        "city_name",
         "class_id",
+        "class_name",
         "gpa",
         "total_credits"
       ]
@@ -3837,7 +3928,7 @@
         "is_admin"
       ]
     },
-    "GetTeacherCourseAvgScoreResp": {
+    "GetTeacherCourseAvgScoreItem": {
       "type": "object",
       "properties": {
         "course_name": {
@@ -3859,12 +3950,28 @@
           "description": " 平均成绩"
         }
       },
-      "title": "GetTeacherCourseAvgScoreResp",
+      "title": "GetTeacherCourseAvgScoreItem",
       "required": [
         "course_name",
         "class_name",
         "school_year",
         "avg_score"
+      ]
+    },
+    "GetTeacherCourseAvgScoreResp": {
+      "type": "object",
+      "properties": {
+        "avg_scores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GetTeacherCourseAvgScoreItem"
+          },
+          "description": " 平均成绩列表"
+        }
+      },
+      "title": "GetTeacherCourseAvgScoreResp",
+      "required": [
+        "avg_scores"
       ]
     },
     "GetTeacherCourseByTeacherReq": {
@@ -3905,11 +4012,12 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学年，可选"
         },
         "semester": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 学期，可选"
         }
       },
@@ -4040,25 +4148,12 @@
         "is_admin"
       ]
     },
-    "GetTeacherStatisticsReq": {
-      "type": "object",
-      "properties": {
-        "admin_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 管理员ID"
-        }
-      },
-      "title": "GetTeacherStatisticsReq",
-      "required": [
-        "admin_id"
-      ]
-    },
-    "GetTeacherStatisticsResp": {
+    "GetTeacherStatisticsItem": {
       "type": "object",
       "properties": {
         "teacher_id": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 教师工号"
         },
         "teacher_name": {
@@ -4094,7 +4189,7 @@
           "description": " 平均成绩"
         }
       },
-      "title": "GetTeacherStatisticsResp",
+      "title": "GetTeacherStatisticsItem",
       "required": [
         "teacher_id",
         "teacher_name",
@@ -4104,6 +4199,36 @@
         "semester",
         "student_count",
         "avg_score"
+      ]
+    },
+    "GetTeacherStatisticsReq": {
+      "type": "object",
+      "properties": {
+        "admin_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 管理员ID"
+        }
+      },
+      "title": "GetTeacherStatisticsReq",
+      "required": [
+        "admin_id"
+      ]
+    },
+    "GetTeacherStatisticsResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/GetTeacherStatisticsItem"
+          },
+          "description": " 教师授课统计列表"
+        }
+      },
+      "title": "GetTeacherStatisticsResp",
+      "required": [
+        "list"
       ]
     },
     "GetTeachingListReq": {
@@ -4126,9 +4251,7 @@
       },
       "title": "GetTeachingListReq",
       "required": [
-        "admin_id",
-        "teacher_id",
-        "course_id"
+        "admin_id"
       ]
     },
     "GetTeachingListResp": {
@@ -4346,7 +4469,8 @@
       "type": "object",
       "properties": {
         "student_id": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 学生ID"
         },
         "course_id": {
@@ -4370,7 +4494,8 @@
           "description": " 教师ID"
         },
         "student_id": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 学生ID"
         },
         "course_id": {
@@ -4414,7 +4539,7 @@
         },
         "age": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 年龄"
         },
         "city_id": {
@@ -4443,7 +4568,8 @@
       "type": "object",
       "properties": {
         "student_id": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 学号"
         },
         "student_name": {
@@ -4481,6 +4607,25 @@
         "class_name",
         "teacher_name",
         "score"
+      ]
+    },
+    "TeacherItem": {
+      "type": "object",
+      "properties": {
+        "teacher_id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 教师工号"
+        },
+        "teacher_name": {
+          "type": "string",
+          "description": " 教师姓名"
+        }
+      },
+      "title": "TeacherItem",
+      "required": [
+        "teacher_id",
+        "teacher_name"
       ]
     },
     "TeacherList": {
@@ -4815,11 +4960,7 @@
       },
       "title": "UpdateStudentReq",
       "required": [
-        "id",
-        "name",
-        "gender",
-        "age",
-        "city_id"
+        "id"
       ]
     },
     "UpdateTeacherReq": {
