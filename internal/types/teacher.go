@@ -45,7 +45,9 @@ type GetStudentByTeacherResp struct {
 	Gender       string  `json:"gender"`        // 性别
 	Age          int64   `json:"age"`           // 年龄
 	CityID       int64   `json:"city_id"`       // 生源地城市编号
+	CityName     string  `json:"city_name"`     // 生源地城市名称
 	ClassID      int64   `json:"class_id"`      // 所属班级编号
+	ClassName    string  `json:"class_name"`    // 所属班级名称
 	GPA          float64 `json:"gpa"`           // 学生平均绩点
 	TotalCredits float64 `json:"total_credits"` // 已修总学分
 }
