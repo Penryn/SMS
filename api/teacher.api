@@ -19,8 +19,6 @@ type GetStudentByTeacherReq   {
 type GetCourseStudentListReq   {
     TeacherID   int64 `form:"teacher_id"` // 教师ID
     CourseID    int64 `form:"course_id"` // 课程ID
-    Year        int64 `form:"year,optional"`     // 学年
-    Semester    int64 `form:"semester,optional"` // 学期
 }
 
 type SetStudentScoreReq   {
@@ -92,7 +90,15 @@ type TeacherListByTeacher    {
 }
 
 type GetCourseStudentListResp   {
-    Students []GetStudentByTeacherResp `json:"students"` // 学生列表
+    Students []GetCourseStudentListItem `json:"students"` // 学生列表
+}
+
+type GetCourseStudentListItem   {
+    StudentId   int64  `json:"student_id"`
+    StudentName string  `json:"student_name"`
+    ClassName   string  `json:"class_name"`
+    Score       float64 `json:"score"`
+    Rank        int64     `json:"rank"`
 }
 
 type GetTeacherCourseAvgScoreResp   {
@@ -138,7 +144,7 @@ service StudentManagement {
     @handler GetStudentByTeacher
     get /teacher/student (GetStudentByTeacherReq) returns (GetStudentByTeacherResp)
 
-    @doc "获取教师所授课程下的学生列表"
+    @doc "获取教师所授课程下的学生成绩列表"
     @handler GetCourseStudentList
     get /teacher/course/student (GetCourseStudentListReq) returns (GetCourseStudentListResp)
 
@@ -150,7 +156,4 @@ service StudentManagement {
     @handler GetCourseAvgScore
     get /teacher/course/avgscore (GetCourseAvgScoreReq) returns (GetTeacherCourseAvgScoreResp)
 
-    @doc "获取教师所授课程成绩排名"
-    @handler GetCourseRank
-    get /teacher/course/rank (GetCourseRankReq) returns (GetCourseRankResp)
 }

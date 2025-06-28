@@ -91,6 +91,25 @@ type GPARankItem struct {
 	GPA         float64 `json:"gpa"`          // 平均GPA
 }
 
+type GetCourseRankReq struct {
+	TeacherID int64 `form:"teacher_id"` // 教师ID
+	CourseID  int64 `form:"course_id"`  // 课程ID
+	Year      int64 `form:"year"`       // 学年
+	Semester  int64 `form:"semester"`   // 学期
+}
+
+type GetCourseRankResp struct {
+	Rank []CourseRank `json:"rank"` // 课程成绩排名
+}
+
+type GetCourseStudentListItem struct {
+	StudentId   int64   `json:"student_id"`
+	StudentName string  `json:"student_name"`
+	ClassName   string  `json:"class_name"`
+	Score       float64 `json:"score"`
+	Rank        int64   `json:"rank"`
+}
+
 type GetScoreListReq struct {
 	AdminID   int64  `json:"admin_id"`   // 管理员ID
 	StudentID string `json:"student_id"` // 学号，可选

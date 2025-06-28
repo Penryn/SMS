@@ -343,13 +343,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: teacher.GetCourseAvgScoreHandler(serverCtx),
 			},
 			{
-				// 获取教师所授课程成绩排名
-				Method:  http.MethodGet,
-				Path:    "/teacher/course/rank",
-				Handler: teacher.GetCourseRankHandler(serverCtx),
-			},
-			{
-				// 获取教师所授课程下的学生列表
+				// 获取教师所授课程下的学生成绩列表
 				Method:  http.MethodGet,
 				Path:    "/teacher/course/student",
 				Handler: teacher.GetCourseStudentListHandler(serverCtx),

@@ -11,26 +11,13 @@ type GetCourseByTeacherResp struct {
 	Courses []CourseListByTeacher `json:"courses"` // 课程列表
 }
 
-type GetCourseRankReq struct {
+type GetCourseStudentListReq struct {
 	TeacherID int64 `form:"teacher_id"` // 教师ID
 	CourseID  int64 `form:"course_id"`  // 课程ID
-	Year      int64 `form:"year"`       // 学年
-	Semester  int64 `form:"semester"`   // 学期
-}
-
-type GetCourseRankResp struct {
-	Rank []CourseRank `json:"rank"` // 课程成绩排名
-}
-
-type GetCourseStudentListReq struct {
-	TeacherID int64 `form:"teacher_id"`        // 教师ID
-	CourseID  int64 `form:"course_id"`         // 课程ID
-	Year      int64 `form:"year,optional"`     // 学年
-	Semester  int64 `form:"semester,optional"` // 学期
 }
 
 type GetCourseStudentListResp struct {
-	Students []GetStudentByTeacherResp `json:"students"` // 学生列表
+	Students []GetCourseStudentListItem `json:"students"` // 学生列表
 }
 
 type GetStudentByTeacherReq struct {
