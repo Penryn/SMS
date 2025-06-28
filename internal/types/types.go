@@ -91,6 +91,40 @@ type GPARankItem struct {
 	GPA         float64 `json:"gpa"`          // 平均GPA
 }
 
+type GetAvgScoreItem struct {
+	CourseID   int64   `json:"course_id"`   // 课程ID
+	CourseName string  `json:"course_name"` // 课程名称
+	SchoolYear int64   `json:"school_year"` // 学年
+	AvgScore   float64 `json:"avg_score"`   // 平均成绩
+}
+
+type GetCityGpaTopTenCountItem struct {
+	ProvinceName   string `json:"province_name"`   // 省份名称
+	DepartmentName string `json:"department_name"` // 专业名称
+	TopTenCount    int64  `json:"top_ten_count"`   // 前十名数量
+}
+
+type GetCityStudentCountItem struct {
+	ProvinceID   int64  `json:"province_id"`   // 省份ID
+	ProvinceName string `json:"province_name"` // 省份名称
+	CityID       int64  `json:"city_id"`       // 城市ID
+	CityName     string `json:"city_name"`     // 城市名称
+	StudentCount int64  `json:"student_count"` // 学生数量
+}
+
+type GetCourseListItem struct {
+	CourseID   int64         `json:"course_id"`
+	CourseName string        `json:"course_name"`
+	ClassID    int64         `json:"class_id"`
+	ClassName  string        `json:"class_name"`
+	Credits    float64       `json:"credits"`
+	SchoolYear int64         `json:"school_year"`
+	Semester   int64         `json:"semester"`
+	Hours      int64         `json:"hours"`
+	ExamType   string        `json:"exam_type"`
+	Teachers   []TeacherItem `json:"teachers"`
+}
+
 type GetCourseRankReq struct {
 	TeacherID int64 `form:"teacher_id"` // 教师ID
 	CourseID  int64 `form:"course_id"`  // 课程ID
@@ -139,6 +173,17 @@ type GetTeacherCourseAvgScoreItem struct {
 	AvgScore   float64 `json:"avg_score"`   // 平均成绩
 }
 
+type GetTeacherStatisticsItem struct {
+	TeacherID    int64   `json:"teacher_id"`    // 教师工号
+	TeacherName  string  `json:"teacher_name"`  // 教师姓名
+	CourseID     int64   `json:"course_id"`     // 课程ID
+	CourseName   string  `json:"course_name"`   // 课程名称
+	SchoolYear   int64   `json:"school_year"`   // 学年
+	Semester     string  `json:"semester"`      // 学期
+	StudentCount int64   `json:"student_count"` // 学生数
+	AvgScore     float64 `json:"avg_score"`     // 平均成绩
+}
+
 type ProvinceItem struct {
 	ID   int64  `json:"id"`   // 省份ID
 	Name string `json:"name"` // 省份名称
@@ -175,13 +220,18 @@ type StudentListItem struct {
 }
 
 type StudentScoreItem struct {
-	StudentID   string  `json:"student_id"`   // 学号
+	StudentID   int64   `json:"student_id"`   // 学号
 	StudentName string  `json:"student_name"` // 学生姓名
 	CourseName  string  `json:"course_name"`  // 课程名称
 	Semester    string  `json:"semester"`     // 学期
 	ClassName   string  `json:"class_name"`   // 班级名称
 	TeacherName string  `json:"teacher_name"` // 教师姓名
 	Score       float64 `json:"score"`        // 分数
+}
+
+type TeacherItem struct {
+	TeacherID   int64  `json:"teacher_id"`   // 教师工号
+	TeacherName string `json:"teacher_name"` // 教师姓名
 }
 
 type TeacherList struct {

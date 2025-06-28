@@ -89,10 +89,7 @@ type GetAvgScoreReq struct {
 }
 
 type GetAvgScoreResp struct {
-	CourseID   int64   `json:"course_id"`   // 课程ID
-	CourseName string  `json:"course_name"` // 课程名称
-	SchoolYear int64   `json:"school_year"` // 学年
-	AvgScore   float64 `json:"avg_score"`   // 平均成绩
+	AvgScores []GetAvgScoreItem `json:"avg_scores"` // 平均成绩列表
 }
 
 type GetCityGpaTopTenCountReq struct {
@@ -100,9 +97,7 @@ type GetCityGpaTopTenCountReq struct {
 }
 
 type GetCityGpaTopTenCountResp struct {
-	ProvinceName   string `json:"province_name"`   // 省份名称
-	DepartmentName string `json:"department_name"` // 专业名称
-	TopTenCount    int64  `json:"top_ten_count"`   // 前十名数量
+	List []GetCityGpaTopTenCountItem `json:"list"` // 各生源地在各专业绩点前十的数量列表
 }
 
 type GetCityListReq struct {
@@ -119,18 +114,14 @@ type GetCityStudentCountReq struct {
 }
 
 type GetCityStudentCountResp struct {
-	ProvinceID   int64  `json:"province_id"`   // 省份ID
-	ProvinceName string `json:"province_name"` // 省份名称
-	CityID       int64  `json:"city_id"`       // 城市ID
-	CityName     string `json:"city_name"`     // 城市名称
-	StudentCount int64  `json:"student_count"` // 学生数量
+	List []GetCityStudentCountItem `json:"list"` // 各生源地学生数量列表
 }
 
 type GetClassCourseListReq struct {
-	AdminID    int64  `form:"admin_id"`    // 管理员ID
-	ClassID    int64  `form:"class_id"`    // 班级ID
-	SchoolYear int    `form:"school_year"` // 学年，可选
-	Semester   string `form:"semester"`    // 学期，可选
+	AdminID    int64 `form:"admin_id"`    // 管理员ID
+	ClassID    int64 `form:"class_id"`    // 班级ID
+	SchoolYear int64 `form:"school_year"` // 学年，可选
+	Semester   int64 `form:"semester"`    // 学期，可选
 }
 
 type GetClassListReq struct {
@@ -180,7 +171,7 @@ type GetCourseListReq struct {
 }
 
 type GetCourseListResp struct {
-	List []CourseListItem `json:"list"` // 课程列表
+	List []GetCourseListItem `json:"list"` // 课程列表
 }
 
 type GetCourseReq struct {
@@ -277,8 +268,8 @@ type GetTeacherByAdminResp struct {
 type GetTeacherCourseListReq struct {
 	AdminID    int64  `form:"admin_id"`    // 管理员ID
 	TeacherID  string `form:"teacher_id"`  // 教师工号
-	SchoolYear int    `form:"school_year"` // 学年，可选
-	Semester   string `form:"semester"`    // 学期，可选
+	SchoolYear int64  `form:"school_year"` // 学年，可选
+	Semester   int64  `form:"semester"`    // 学期，可选
 }
 
 type GetTeacherListReq struct {
@@ -294,14 +285,7 @@ type GetTeacherStatisticsReq struct {
 }
 
 type GetTeacherStatisticsResp struct {
-	TeacherID    string  `json:"teacher_id"`    // 教师工号
-	TeacherName  string  `json:"teacher_name"`  // 教师姓名
-	CourseID     int64   `json:"course_id"`     // 课程ID
-	CourseName   string  `json:"course_name"`   // 课程名称
-	SchoolYear   int64   `json:"school_year"`   // 学年
-	Semester     string  `json:"semester"`      // 学期
-	StudentCount int64   `json:"student_count"` // 学生数
-	AvgScore     float64 `json:"avg_score"`     // 平均成绩
+	List []GetTeacherStatisticsItem `json:"list"` // 教师授课统计列表
 }
 
 type GetTeachingListReq struct {

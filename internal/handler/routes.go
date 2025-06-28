@@ -145,7 +145,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: admin.DeleteDepartmentHandler(serverCtx),
 			},
 			{
-				// 获取GPA排名接口
+				// 获取GPA排名接口(专业/班级)
 				Method:  http.MethodGet,
 				Path:    "/admin/department/gpa/rank",
 				Handler: admin.GetDepartmentGpaRankHandler(serverCtx),

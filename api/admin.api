@@ -262,19 +262,37 @@ type CourseListItem {
 type GetClassCourseListReq {
 	AdminID    int64  `form:"admin_id"` // 管理员ID
 	ClassID    int64  `form:"class_id"` // 班级ID
-	SchoolYear int    `form:"school_year"` // 学年，可选
-	Semester   string `form:"semester"` // 学期，可选
+	SchoolYear int64    `form:"school_year"` // 学年，可选
+	Semester   int64 `form:"semester"` // 学期，可选
 }
 
 type GetTeacherCourseListReq {
 	AdminID    int64  `form:"admin_id"` // 管理员ID
 	TeacherID  string `form:"teacher_id"` // 教师工号
-	SchoolYear int    `form:"school_year"` // 学年，可选
-	Semester   string `form:"semester"` // 学期，可选
+	SchoolYear int64    `form:"school_year"` // 学年，可选
+	Semester   int64 `form:"semester"` // 学期，可选
 }
 
 type GetCourseListResp {
-	List []CourseListItem `json:"list"` // 课程列表
+	List []GetCourseListItem `json:"list"` // 课程列表
+}
+
+type GetCourseListItem {
+	CourseID   int64         `json:"course_id"`
+	CourseName string        `json:"course_name"`
+	ClassID    int64         `json:"class_id"`
+	ClassName  string        `json:"class_name"`
+	Credits    float64       `json:"credits"`
+	SchoolYear int64         `json:"school_year"`
+	Semester   int64         `json:"semester"`
+	Hours      int64         `json:"hours"`
+	ExamType   string        `json:"exam_type"`
+	Teachers   []TeacherItem `json:"teachers"`
+}
+
+type TeacherItem{
+	TeacherID int64 `json:"teacher_id"` // 教师工号
+	TeacherName string `json:"teacher_name"` // 教师姓名
 }
 
 type GetCourseByAdminResp {
@@ -449,6 +467,10 @@ type GetAvgScoreReq {
 }
 
 type GetAvgScoreResp {
+	AvgScores []GetAvgScoreItem `json:"avg_scores"` // 平均成绩列表
+}
+
+type GetAvgScoreItem{
 	CourseID   int64   `json:"course_id"` // 课程ID
 	CourseName string  `json:"course_name"` // 课程名称
 	SchoolYear int64   `json:"school_year"` // 学年
@@ -466,7 +488,7 @@ type GetCourseAllStudentScoreResp {
 }
 
 type StudentScoreItem {
-	StudentID   string  `json:"student_id"` // 学号
+	StudentID   int64  `json:"student_id"` // 学号
 	StudentName string  `json:"student_name"` // 学生姓名
 	CourseName  string  `json:"course_name"` // 课程名称
 	Semester    string  `json:"semester"` // 学期
@@ -480,7 +502,11 @@ type GetTeacherStatisticsReq {
 }
 
 type GetTeacherStatisticsResp {
-	TeacherID    string  `json:"teacher_id"` // 教师工号
+	List []GetTeacherStatisticsItem `json:"list"` // 教师授课统计列表
+}
+
+type GetTeacherStatisticsItem {
+	TeacherID    int64  `json:"teacher_id"` // 教师工号
 	TeacherName  string  `json:"teacher_name"` // 教师姓名
 	CourseID     int64   `json:"course_id"` // 课程ID
 	CourseName   string  `json:"course_name"` // 课程名称
@@ -495,6 +521,10 @@ type GetCityStudentCountReq {
 }
 
 type GetCityStudentCountResp {
+	List []GetCityStudentCountItem `json:"list"` // 各生源地学生数量列表
+}
+
+type GetCityStudentCountItem {
 	ProvinceID   int64  `json:"province_id"` // 省份ID
 	ProvinceName string `json:"province_name"` // 省份名称
 	CityID       int64  `json:"city_id"` // 城市ID
@@ -507,6 +537,10 @@ type GetCityGpaTopTenCountReq {
 }
 
 type GetCityGpaTopTenCountResp {
+	List []GetCityGpaTopTenCountItem `json:"list"` // 各生源地在各专业绩点前十的数量列表
+}
+
+type GetCityGpaTopTenCountItem {
 	ProvinceName   string `json:"province_name"` // 省份名称
 	DepartmentName string `json:"department_name"` // 专业名称
 	TopTenCount    int64  `json:"top_ten_count"` // 前十名数量
@@ -650,7 +684,7 @@ service StudentManagement {
 	@handler GetCourseScoreDistribution
 	get /admin/course/score/distribution (GetCourseScoreDistributionReq) returns (GetCourseScoreDistributionResp)
 
-	@doc "获取GPA排名接口"
+	@doc "获取GPA排名接口(专业/班级)"
 	@handler GetDepartmentGpaRank
 	get /admin/department/gpa/rank (GetGpaRankReq) returns (GetGPARankResp)
 
