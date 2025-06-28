@@ -5,7 +5,7 @@ type UpdateStudentReq   {
     Name    string `json:"name,optional"`            // 姓名
     Gender  string `json:"gender,optional"`          // 性别
     Age     int64 `json:"age,optional"`              // 年龄
-    CityID  int64 `json:"city_id,optional"`          // 城市ID
+    CityID  int64 `json:"city_id,optionalF"`          // 城市ID
 }
 
 type GetStudentReq   {
@@ -31,7 +31,7 @@ type GetTeacherCourseReq   {
 }
 
 type SelectCourseReq   {
-    StudentID string `json:"student_id"` // 学生ID
+    StudentID int64 `json:"student_id"` // 学生ID
     CourseID  int64  `json:"course_id"`  // 课程ID
 }
 

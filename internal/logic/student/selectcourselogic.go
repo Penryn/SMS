@@ -1,6 +1,8 @@
 package student
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,11 @@ func NewSelectCourseLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Sele
 }
 
 func (l *SelectCourseLogic) SelectCourse(req *types.SelectCourseReq) error {
-	// todo: add your logic here and delete this line
-
+	var student model.Student
+	l.svcCtx.DBConn.Raw("SELECT * FROM student WHERE id = ?", req.StudentID).Scan(&student)
+	if student == (model.Student{}) {
+		return xerr.WithCode(xerr.ErrUserNotFound, "用户不存在")
+	}
+	l.svcCtx.DBConn.Raw("INSERT INTO score (student_id, course_id) VALUES (?, ?)", student.StudentID, req.CourseID).Scan(&student)
 	return nil
 }
