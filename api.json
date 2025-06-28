@@ -39,6 +39,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -74,6 +77,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -101,6 +107,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -128,6 +137,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -163,6 +175,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "delete": {
@@ -186,6 +201,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "post": {
@@ -283,6 +301,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -318,6 +339,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -353,6 +377,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "delete": {
@@ -376,6 +403,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "post": {
@@ -466,6 +496,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -508,6 +541,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -543,6 +579,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -578,6 +617,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "delete": {
@@ -601,6 +643,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "post": {
@@ -690,6 +735,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -717,6 +765,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -744,6 +795,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -779,6 +833,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "delete": {
@@ -802,6 +859,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "post": {
@@ -884,6 +944,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -919,6 +982,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "delete": {
@@ -942,6 +1008,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "post": {
@@ -1038,6 +1107,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1065,6 +1137,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1092,6 +1167,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1127,6 +1205,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "delete": {
@@ -1150,6 +1231,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "post": {
@@ -1239,6 +1323,9 @@
         ],
         "tags": [
           "admin"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1294,7 +1381,7 @@
             "name": "year",
             "description": " 学年",
             "in": "query",
-            "required": false,
+            "required": true,
             "type": "integer",
             "format": "int64"
           },
@@ -1302,7 +1389,7 @@
             "name": "semester",
             "description": " 学期",
             "in": "query",
-            "required": false,
+            "required": true,
             "type": "integer",
             "format": "int64"
           },
@@ -1310,12 +1397,16 @@
             "name": "student_id",
             "description": " 学生ID 如果传了代表查询该学生的可选课程",
             "in": "query",
-            "required": true,
-            "type": "string"
+            "required": false,
+            "type": "integer",
+            "format": "int64"
           }
         ],
         "tags": [
           "student"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1368,6 +1459,9 @@
         ],
         "tags": [
           "student"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       },
       "put": {
@@ -1426,6 +1520,9 @@
         ],
         "tags": [
           "student"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1469,6 +1566,9 @@
         ],
         "tags": [
           "student"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1496,6 +1596,9 @@
         ],
         "tags": [
           "teacher"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1539,6 +1642,9 @@
         ],
         "tags": [
           "teacher"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1566,6 +1672,9 @@
         ],
         "tags": [
           "teacher"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1617,6 +1726,9 @@
         ],
         "tags": [
           "teacher"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1627,7 +1739,9 @@
         "responses": {
           "200": {
             "description": "A successful response.",
-            "schema": {}
+            "schema": {
+              "$ref": "#/definitions/GetCourseStudentListResp"
+            }
           }
         },
         "parameters": [
@@ -1666,6 +1780,9 @@
         ],
         "tags": [
           "teacher"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     },
@@ -1725,6 +1842,9 @@
         ],
         "tags": [
           "teacher"
+        ],
+        "consumes": [
+          "multipart/form-data"
         ]
       }
     }
@@ -1797,7 +1917,7 @@
           "format": "double",
           "description": " 学分"
         },
-        "year": {
+        "school_year": {
           "type": "integer",
           "format": "int64",
           "description": " 学年"
@@ -1829,7 +1949,7 @@
         "course_id",
         "course_name",
         "credits",
-        "year",
+        "school_year",
         "semester",
         "hours",
         "exam_type",
@@ -2689,14 +2809,16 @@
           "description": " 学期"
         },
         "student_id": {
-          "type": "string",
+          "type": "integer",
+          "format": "int64",
           "description": " 学生ID 如果传了代表查询该学生的可选课程"
         }
       },
       "title": "GetClassCourseReq",
       "required": [
         "class_id",
-        "student_id"
+        "year",
+        "semester"
       ]
     },
     "GetClassListReq": {
@@ -3570,10 +3692,18 @@
           "format": "int64",
           "description": " 生源地城市编号"
         },
+        "city_name": {
+          "type": "string",
+          "description": " 生源地城市名称"
+        },
         "class_id": {
           "type": "integer",
           "format": "int64",
           "description": " 所属班级编号"
+        },
+        "class_name": {
+          "type": "string",
+          "description": " 所属班级名称"
         },
         "gpa": {
           "type": "number",
@@ -3594,7 +3724,9 @@
         "gender",
         "age",
         "city_id",
+        "city_name",
         "class_id",
+        "class_name",
         "gpa",
         "total_credits"
       ]
