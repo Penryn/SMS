@@ -25,7 +25,6 @@ func NewGetStudentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetStu
 }
 
 func (l *GetStudentLogic) GetStudent(req *types.GetStudentReq) (resp *types.GetStudentResp, err error) {
-	// todo: add your logic here and delete this line
 
 	return
 }

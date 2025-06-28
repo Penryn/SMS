@@ -6,7 +6,6 @@ import (
 	"StudentManagement/internal/types"
 	"StudentManagement/internal/xerr"
 	"context"
-
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -29,7 +28,9 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 	if req.UserType == 1 {
 		var student model.Student
 		l.svcCtx.DBConn.Raw("SELECT * FROM student WHERE student_id = ?", req.Username).Scan(&student)
-		if student.Password != req.Password {
+		if student == (model.Student{}) {
+			return nil, xerr.WithCode(xerr.ErrUserNotFound, "用户不存在")
+		} else if student.Password != req.Password {
 			return nil, xerr.WithCode(xerr.ErrUserPasswordIncorrect, "用户密码错误")
 		}
 		resp = &types.LoginResp{
@@ -39,7 +40,9 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 	} else if req.UserType == 2 {
 		var teacher model.Teacher
 		l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE teacher_id = ?", req.Username).Scan(&teacher)
-		if teacher.Password != req.Password {
+		if teacher == (model.Teacher{}) {
+			return nil, xerr.WithCode(xerr.ErrUserNotFound, "用户不存在")
+		} else if teacher.Password != req.Password {
 			return nil, xerr.WithCode(xerr.ErrUserPasswordIncorrect, "用户密码错误")
 		}
 		resp = &types.LoginResp{
@@ -49,10 +52,11 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginResp, err erro
 	} else if req.UserType == 3 {
 		var teacher model.Teacher
 		l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE teacher_id = ?", req.Username).Scan(&teacher)
-		if !teacher.IsAdmin {
+		if teacher == (model.Teacher{}) {
+			return nil, xerr.WithCode(xerr.ErrUserNotFound, "用户不存在")
+		} else if !teacher.IsAdmin {
 			return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "用户权限不足")
-		}
-		if teacher.Password != req.Password {
+		} else if teacher.Password != req.Password {
 			return nil, xerr.WithCode(xerr.ErrUserPasswordIncorrect, "用户密码错误")
 		}
 

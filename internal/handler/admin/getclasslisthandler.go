@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/admin"
@@ -20,10 +21,6 @@ func GetClassListHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := admin.NewGetClassListLogic(r.Context(), svcCtx)
 		resp, err := l.GetClassList(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
-		}
+		response.HttpResponse(r, w, resp, err)
 	}
 }

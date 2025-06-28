@@ -1,6 +1,7 @@
 package student
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/student"
@@ -20,10 +21,6 @@ func UpdateStudentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := student.NewUpdateStudentLogic(r.Context(), svcCtx)
 		err := l.UpdateStudent(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.Ok(w)
-		}
+		response.HttpResponse(r, w, nil, err)
 	}
 }

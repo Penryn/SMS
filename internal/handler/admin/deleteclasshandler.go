@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/admin"
@@ -20,10 +21,6 @@ func DeleteClassHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := admin.NewDeleteClassLogic(r.Context(), svcCtx)
 		err := l.DeleteClass(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.Ok(w)
-		}
+		response.HttpResponse(r, w, nil, err)
 	}
 }

@@ -1,6 +1,7 @@
 package student
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/student"
@@ -20,10 +21,6 @@ func GetStudentScoreHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := student.NewGetStudentScoreLogic(r.Context(), svcCtx)
 		resp, err := l.GetStudentScore(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
-		}
+		response.HttpResponse(r, w, resp, err)
 	}
 }

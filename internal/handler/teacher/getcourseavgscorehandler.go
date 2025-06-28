@@ -1,6 +1,7 @@
 package teacher
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/teacher"
@@ -20,10 +21,6 @@ func GetCourseAvgScoreHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := teacher.NewGetCourseAvgScoreLogic(r.Context(), svcCtx)
 		resp, err := l.GetCourseAvgScore(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
-		}
+		response.HttpResponse(r, w, resp, err)
 	}
 }

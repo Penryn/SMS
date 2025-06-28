@@ -24,8 +24,8 @@ func NewGetCourseStudentListLogic(ctx context.Context, svcCtx *svc.ServiceContex
 	}
 }
 
-func (l *GetCourseStudentListLogic) GetCourseStudentList(req *types.GetCourseStudentListReq) error {
+func (l *GetCourseStudentListLogic) GetCourseStudentList(req *types.GetCourseStudentListReq) (resp *types.GetCourseStudentListResp, err error) {
 	// todo: add your logic here and delete this line
 
-	return nil
+	return
 }

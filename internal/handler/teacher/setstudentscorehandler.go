@@ -1,6 +1,7 @@
 package teacher
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/teacher"
@@ -20,10 +21,6 @@ func SetStudentScoreHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := teacher.NewSetStudentScoreLogic(r.Context(), svcCtx)
 		err := l.SetStudentScore(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.Ok(w)
-		}
+		response.HttpResponse(r, w, nil, err)
 	}
 }

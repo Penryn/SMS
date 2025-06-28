@@ -87,10 +87,6 @@ type GPARankItem struct {
 	GPA         float64 `json:"gpa"`          // 平均GPA
 }
 
-type GetCourseStudentListResp struct {
-	Students []GetStudentByTeacherResp `json:"students"` // 学生列表
-}
-
 type GetScoreListReq struct {
 	AdminID   int64  `json:"admin_id"`   // 管理员ID
 	StudentID string `json:"student_id"` // 学号，可选

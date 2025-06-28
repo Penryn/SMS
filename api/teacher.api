@@ -136,7 +136,7 @@ service StudentManagement {
 
     @doc "获取教师所授课程下的学生列表"
     @handler GetCourseStudentList
-    get /teacher/course/student (GetCourseStudentListReq)
+    get /teacher/course/student (GetCourseStudentListReq) returns (GetCourseStudentListResp)
 
     @doc "设置学生成绩"
     @handler SetStudentScore

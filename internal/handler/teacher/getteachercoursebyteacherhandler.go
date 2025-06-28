@@ -1,6 +1,7 @@
 package teacher
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/teacher"
@@ -20,10 +21,6 @@ func GetTeacherCourseByTeacherHandler(svcCtx *svc.ServiceContext) http.HandlerFu
 
 		l := teacher.NewGetTeacherCourseByTeacherLogic(r.Context(), svcCtx)
 		resp, err := l.GetTeacherCourseByTeacher(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
-		}
+		response.HttpResponse(r, w, resp, err)
 	}
 }

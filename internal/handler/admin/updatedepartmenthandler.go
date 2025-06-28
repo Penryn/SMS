@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"StudentManagement/internal/response"
 	"net/http"
 
 	"StudentManagement/internal/logic/admin"
@@ -20,10 +21,6 @@ func UpdateDepartmentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 
 		l := admin.NewUpdateDepartmentLogic(r.Context(), svcCtx)
 		err := l.UpdateDepartment(&req)
-		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
-		} else {
-			httpx.Ok(w)
-		}
+		response.HttpResponse(r, w, nil, err)
 	}
 }

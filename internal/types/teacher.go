@@ -29,6 +29,10 @@ type GetCourseStudentListReq struct {
 	Semester  int64 `json:"semester,optional"` // 学期
 }
 
+type GetCourseStudentListResp struct {
+	Students []GetStudentByTeacherResp `json:"students"` // 学生列表
+}
+
 type GetStudentByTeacherReq struct {
 	TeacherID int64  `json:"teacher_id"` // 教师ID
 	StudentID string `json:"student_id"` // 学生ID
