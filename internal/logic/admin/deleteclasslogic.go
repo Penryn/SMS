@@ -1,6 +1,8 @@
 package admin
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,15 @@ func NewDeleteClassLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delet
 }
 
 func (l *DeleteClassLogic) DeleteClass(req *types.DeleteClassReq) error {
-	// todo: add your logic here and delete this line
-
+	var teacher model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.AdminID).Scan(&teacher)
+	if teacher == (model.Teacher{}) {
+		return xerr.WithCode(xerr.ErrTeacherNotFound, "教师不存在")
+	}
+	if teacher.IsAdmin != true {
+		return xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
+	}
+	var class model.Class
+	l.svcCtx.DBConn.Raw("DELETE FROM class WHERE id = ?", req.ClassID).Scan(&class)
 	return nil
 }
