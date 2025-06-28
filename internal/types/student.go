@@ -4,10 +4,10 @@
 package types
 
 type GetClassCourseReq struct {
-	ClassID   int64  `form:"class_id"`          // 班级ID
-	Year      int64  `form:"year,optional"`     // 学年
-	Semester  int64  `form:"semester,optional"` // 学期
-	StudentID string `form:"student_id"`        // 学生ID 如果传了代表查询该学生的可选课程
+	ClassID   int64 `form:"class_id"`            // 班级ID
+	Year      int64 `form:"year"`                // 学年
+	Semester  int64 `form:"semester"`            // 学期
+	StudentID int64 `form:"student_id,optional"` // 学生ID 如果传了代表查询该学生的可选课程
 }
 
 type GetCourseResp struct {

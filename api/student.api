@@ -19,9 +19,9 @@ type GetStudentScoreReq   {
 
 type GetClassCourseReq   {
     ClassID int64 `form:"class_id"` // 班级ID
-    Year    int64 `form:"year,optional"` // 学年
-    Semester int64 `form:"semester,optional"` // 学期
-    StudentID string `form:"student_id"` // 学生ID 如果传了代表查询该学生的可选课程
+    Year    int64 `form:"year"` // 学年
+    Semester int64 `form:"semester"` // 学期
+    StudentID int64 `form:"student_id,optional"` // 学生ID 如果传了代表查询该学生的可选课程
 }
 
 type GetTeacherCourseReq   {
@@ -72,7 +72,7 @@ type CourseList   {
     CourseID   int64   `json:"course_id"`    // 课程ID
     CourseName string  `json:"course_name"`  // 课程名称
     Credits    float64 `json:"credits"`      // 学分
-    Year       int64   `json:"year"`         // 学年
+    SchoolYear       int64   `json:"school_year"`         // 学年
     Semester   int64   `json:"semester"`     // 学期
     Hours      int64   `json:"hours"`        // 课时
     ExamType   string  `json:"exam_type"`    // 考试类型 1:考试 2:考查

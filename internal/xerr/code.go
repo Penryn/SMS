@@ -20,6 +20,7 @@ const (
 	ErrUserAlreadyExists                          // 用户已存在
 	ErrUserNotLogin                               // 用户未登录
 	ErrUserPermissionDenied                       // 用户权限不足
+	ErrUserNotInClass                             // 用户不在班级中
 )
 
 // class err
@@ -45,4 +46,10 @@ const (
 const (
 	ErrCourseNotFound      Code = iota + 600001 // 课程信息不存在
 	ErrCourseAlreadyExists                      // 课程信息已存在
+)
+
+// teacher err
+const (
+	ErrTeacherNotFound      Code = iota + 700001 // 教师信息不存在
+	ErrTeacherAlreadyExists                      // 教师信息已存在
 )
