@@ -21,3 +21,16 @@ const (
 	ErrUserNotLogin                               // 用户未登录
 	ErrUserPermissionDenied                       // 用户权限不足
 )
+
+// class err
+const (
+	ErrClassNotFound          Code = iota + 300001 // 班级不存在
+	ErrClassAlreadyExists                          // 班级已存在
+	ErrClassNameAlreadyExists                      // 班级名称已存在
+)
+
+// city err
+const (
+	ErrCityNotFound      Code = iota + 400001 // 城市不存在
+	ErrCityAlreadyExists                      // 城市已存在
+)

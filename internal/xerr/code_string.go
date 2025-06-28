@@ -16,17 +16,26 @@ func _() {
 	_ = x[ErrUserAlreadyExists-200003]
 	_ = x[ErrUserNotLogin-200004]
 	_ = x[ErrUserPermissionDenied-200005]
+	_ = x[ErrClassNotFound-300001]
+	_ = x[ErrClassAlreadyExists-300002]
+	_ = x[ErrClassNameAlreadyExists-300003]
+	_ = x[ErrCityNotFound-400001]
+	_ = x[ErrCityAlreadyExists-400002]
 }
 
 const (
 	_Code_name_0 = "Success"
 	_Code_name_1 = "服务异常参数错误"
 	_Code_name_2 = "用户不存在用户密码错误用户已存在用户未登录用户权限不足"
+	_Code_name_3 = "班级不存在班级已存在班级名称已存在"
+	_Code_name_4 = "城市不存在城市已存在"
 )
 
 var (
 	_Code_index_1 = [...]uint8{0, 12, 24}
 	_Code_index_2 = [...]uint8{0, 15, 33, 48, 63, 81}
+	_Code_index_3 = [...]uint8{0, 15, 30, 51}
+	_Code_index_4 = [...]uint8{0, 15, 30}
 )
 
 func (i Code) String() string {
@@ -39,6 +48,12 @@ func (i Code) String() string {
 	case 200001 <= i && i <= 200005:
 		i -= 200001
 		return _Code_name_2[_Code_index_2[i]:_Code_index_2[i+1]]
+	case 300001 <= i && i <= 300003:
+		i -= 300001
+		return _Code_name_3[_Code_index_3[i]:_Code_index_3[i+1]]
+	case 400001 <= i && i <= 400002:
+		i -= 400001
+		return _Code_name_4[_Code_index_4[i]:_Code_index_4[i+1]]
 	default:
 		return "Code(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
