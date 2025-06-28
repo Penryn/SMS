@@ -80,7 +80,7 @@ type GetTeacherResp struct {
 
 type SetStudentScoreReq struct {
 	TeacherID int64   `json:"teacher_id"` // 教师ID
-	StudentID string  `json:"student_id"` // 学生ID
+	StudentID int64   `json:"student_id"` // 学生ID
 	CourseID  int64   `json:"course_id"`  // 课程ID
 	Score     float64 `json:"score"`      // 成绩
 }
