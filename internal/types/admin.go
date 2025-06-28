@@ -244,7 +244,7 @@ type GetStudentByAdminResp struct {
 	StudentID string `json:"student_id"` // 学号
 	Name      string `json:"name"`       // 姓名
 	Gender    string `json:"gender"`     // 性别
-	Age       int    `json:"age"`        // 年龄
+	Age       int64  `json:"age"`        // 年龄
 	CityID    int64  `json:"city_id"`    // 城市ID
 	ClassID   int64  `json:"class_id"`   // 班级ID
 }
@@ -305,9 +305,9 @@ type GetTeacherStatisticsResp struct {
 }
 
 type GetTeachingListReq struct {
-	AdminID   int64  `form:"admin_id"`   // 管理员ID
-	TeacherID string `form:"teacher_id"` // 教师工号，可选
-	CourseID  int64  `form:"course_id"`  // 课程ID，可选
+	AdminID   int64  `form:"admin_id"`            // 管理员ID
+	TeacherID string `form:"teacher_id,optional"` // 教师工号，可选
+	CourseID  int64  `form:"course_id,optional"`  // 课程ID，可选
 }
 
 type GetTeachingListResp struct {

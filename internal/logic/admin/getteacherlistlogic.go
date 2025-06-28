@@ -1,6 +1,8 @@
 package admin
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,28 @@ func NewGetTeacherListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetTeacherListLogic) GetTeacherList(req *types.GetTeacherListReq) (resp *types.GetTeacherListResp, err error) {
-	// todo: add your logic here and delete this line
-
+	var teacher model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.AdminID).Scan(&teacher)
+	if teacher == (model.Teacher{}) {
+		return nil, xerr.WithCode(xerr.ErrTeacherNotFound, "教师不存在")
+	}
+	if teacher.IsAdmin != true {
+		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
+	}
+	var teachers []model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher").Scan(&teachers)
+	teacherList := make([]types.TeacherListItem, 0, len(teachers))
+	for _, t := range teachers {
+		teacherList = append(teacherList, types.TeacherListItem{
+			ID:        t.ID,
+			TeacherID: t.TeacherID,
+			Name:      t.Name,
+			Gender:    t.Gender,
+			Age:       t.Age,
+			Title:     t.Title,
+			Phone:     t.Phone,
+			IsAdmin:   t.IsAdmin,
+		})
+	}
 	return
 }

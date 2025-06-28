@@ -1,6 +1,8 @@
 package admin
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,22 @@ func NewGetDepartmentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 }
 
 func (l *GetDepartmentLogic) GetDepartment(req *types.GetDepartmentReq) (resp *types.GetDepartmentResp, err error) {
-	// todo: add your logic here and delete this line
-
+	var teacher model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.AdminID).Scan(&teacher)
+	if teacher == (model.Teacher{}) {
+		return nil, xerr.WithCode(xerr.ErrTeacherNotFound, "教师不存在")
+	}
+	if teacher.IsAdmin != true {
+		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
+	}
+	var department model.Department
+	l.svcCtx.DBConn.Raw("SELECT * FROM department WHERE id = ?", req.DepartmentID).Scan(&department)
+	if department == (model.Department{}) {
+		return nil, xerr.WithCode(xerr.ErrDepartmentNotFound, "部门不存在")
+	}
+	resp = &types.GetDepartmentResp{
+		ID:   department.ID,
+		Name: department.Name,
+	}
 	return
 }

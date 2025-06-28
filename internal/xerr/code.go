@@ -53,3 +53,14 @@ const (
 	ErrTeacherNotFound      Code = iota + 700001 // 教师信息不存在
 	ErrTeacherAlreadyExists                      // 教师信息已存在
 )
+
+// department err
+const (
+	ErrDepartmentNotFound      Code = iota + 800001 // 部门信息不存在
+	ErrDepartmentAlreadyExists                      // 部门信息已存在
+)
+
+// teaching err
+const (
+	ErrTeachingNotFound Code = iota + 900001 // 授课信息不存在
+)

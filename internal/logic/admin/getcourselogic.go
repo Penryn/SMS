@@ -1,6 +1,8 @@
 package admin
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,28 @@ func NewGetCourseLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetCour
 }
 
 func (l *GetCourseLogic) GetCourse(req *types.GetCourseReq) (resp *types.GetCourseByAdminResp, err error) {
-	// todo: add your logic here and delete this line
-
+	var teacher model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.AdminID).Scan(&teacher)
+	if teacher == (model.Teacher{}) {
+		return nil, xerr.WithCode(xerr.ErrTeacherNotFound, "教师不存在")
+	}
+	if teacher.IsAdmin != true {
+		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
+	}
+	var course model.Course
+	l.svcCtx.DBConn.Raw("SELECT * FROM course WHERE id = ?", req.ID).Scan(&course)
+	if course == (model.Course{}) {
+		return nil, xerr.WithCode(xerr.ErrCourseNotFound, "课程不存在")
+	}
+	resp = &types.GetCourseByAdminResp{
+		ID:         course.ID,
+		Name:       course.Name,
+		ClassID:    course.ClassID,
+		SchoolYear: course.SchoolYear,
+		Semester:   course.Semester,
+		Credit:     course.Credit,
+		Hours:      course.Hours,
+		ExamType:   course.ExamType,
+	}
 	return
 }

@@ -169,7 +169,7 @@ type StudentListItem struct {
 	StudentID string `json:"student_id"` // 学号
 	Name      string `json:"name"`       // 姓名
 	Gender    string `json:"gender"`     // 性别
-	Age       int    `json:"age"`        // 年龄
+	Age       int64  `json:"age"`        // 年龄
 	CityID    int64  `json:"city_id"`    // 城市ID
 	ClassID   int64  `json:"class_id"`   // 班级ID
 }

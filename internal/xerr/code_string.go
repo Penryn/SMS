@@ -28,6 +28,8 @@ func _() {
 	_ = x[ErrCourseAlreadyExists-600002]
 	_ = x[ErrTeacherNotFound-700001]
 	_ = x[ErrTeacherAlreadyExists-700002]
+	_ = x[ErrDepartmentNotFound-800001]
+	_ = x[ErrDepartmentAlreadyExists-800002]
 }
 
 const (
@@ -39,6 +41,7 @@ const (
 	_Code_name_5 = "成绩信息不存在成绩信息已存在"
 	_Code_name_6 = "课程信息不存在课程信息已存在"
 	_Code_name_7 = "教师信息不存在教师信息已存在"
+	_Code_name_8 = "部门信息不存在部门信息已存在"
 )
 
 var (
@@ -49,6 +52,7 @@ var (
 	_Code_index_5 = [...]uint8{0, 21, 42}
 	_Code_index_6 = [...]uint8{0, 21, 42}
 	_Code_index_7 = [...]uint8{0, 21, 42}
+	_Code_index_8 = [...]uint8{0, 21, 42}
 )
 
 func (i Code) String() string {
@@ -76,6 +80,9 @@ func (i Code) String() string {
 	case 700001 <= i && i <= 700002:
 		i -= 700001
 		return _Code_name_7[_Code_index_7[i]:_Code_index_7[i+1]]
+	case 800001 <= i && i <= 800002:
+		i -= 800001
+		return _Code_name_8[_Code_index_8[i]:_Code_index_8[i+1]]
 	default:
 		return "Code(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
