@@ -9,25 +9,25 @@ type UpdateStudentReq   {
 }
 
 type GetStudentReq   {
-    ID int64 `json:"id"` // 学生ID
+    ID int64 `form:"id"` // 学生ID
 }
 
 type GetStudentScoreReq   {
-    ID      int64 `json:"id"`       // 学生ID
-    Year    int64 `json:"year,optional"`     // 学年
+    ID      int64 `form:"id"`       // 学生ID
+    Year    int64 `form:"year,optional"`     // 学年
 }
 
 type GetClassCourseReq   {
-    ClassID int64 `json:"class_id"` // 班级ID
-    Year    int64 `json:"year,optional"` // 学年
-    Semester int64 `json:"semester,optional"` // 学期
-    StudentID string `json:"student_id"` // 学生ID 如果传了代表查询该学生的可选课程
+    ClassID int64 `form:"class_id"` // 班级ID
+    Year    int64 `form:"year,optional"` // 学年
+    Semester int64 `form:"semester,optional"` // 学期
+    StudentID string `form:"student_id"` // 学生ID 如果传了代表查询该学生的可选课程
 }
 
 type GetTeacherCourseReq   {
-    TeacherID int64 `json:"teacher_id"` // 教师ID
-    Year      int64 `json:"year,optional"`     // 学年
-    Semester  int64 `json:"semester,optional"` // 学期
+    TeacherID int64 `form:"teacher_id"` // 教师ID
+    Year      int64 `form:"year,optional"`     // 学年
+    Semester  int64 `form:"semester,optional"` // 学期
 }
 
 type SelectCourseReq   {
@@ -116,5 +116,3 @@ service StudentManagement {
     @handler SelectCourse
     post /student/course/select (SelectCourseReq)
 }
-
-

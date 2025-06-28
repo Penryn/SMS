@@ -12,17 +12,17 @@ type UpdateDepartmentReq {
 }
 
 type GetDepartmentReq {
-	AdminID      int64 `json:"admin_id"` // 管理员ID
-	DepartmentID int64 `json:"department_id"` // 部门ID
+	AdminID      int64 `form:"admin_id"` // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 部门ID
 }
 
 type GetDepartmentListReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type DeleteDepartmentReq {
-	AdminID      int64 `json:"admin_id"` // 管理员ID
-	DepartmentID int64 `json:"department_id"` // 部门ID
+	AdminID      int64 `form:"admin_id"` // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 部门ID
 }
 
 type GetDepartmentListResp {
@@ -54,18 +54,18 @@ type UpdateClassReq {
 }
 
 type GetClassReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 班级ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID
 }
 
 type GetClassListReq {
-	AdminID      int64 `json:"admin_id"` // 管理员ID
-	DepartmentID int64 `json:"department_id"` // 所属专业ID，可选
+	AdminID      int64 `form:"admin_id"` // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 所属专业ID，可选
 }
 
 type DeleteClassReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 班级ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID
 }
 
 type ClassListItem {
@@ -107,18 +107,18 @@ type UpdateStudentByAdminReq {
 }
 
 type GetStudentByAdminReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 学生表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 学生表主键
 }
 
 type GetStudentListReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 班级ID，可选
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID，可选
 }
 
 type DeleteStudentReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 学生表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 学生表主键
 }
 
 type StudentListItem {
@@ -170,17 +170,17 @@ type UpdateTeacherReq {
 }
 
 type GetTeacherByAdminReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 教师表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 教师表主键
 }
 
 type GetTeacherListReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type DeleteTeacherReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 教师表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 教师表主键
 }
 
 type TeacherListItem {
@@ -234,18 +234,18 @@ type UpdateCourseReq {
 }
 
 type GetCourseReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 课程ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 课程ID
 }
 
 type GetCourseListReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 归属班级，可选
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 归属班级，可选
 }
 
 type DeleteCourseReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 课程ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 课程ID
 }
 
 type CourseListItem {
@@ -260,17 +260,17 @@ type CourseListItem {
 }
 
 type GetClassCourseListReq {
-	AdminID    int64  `json:"admin_id"` // 管理员ID
-	ClassID    int64  `json:"class_id"` // 班级ID
-	SchoolYear int    `json:"school_year"` // 学年，可选
-	Semester   string `json:"semester"` // 学期，可选
+	AdminID    int64  `form:"admin_id"` // 管理员ID
+	ClassID    int64  `form:"class_id"` // 班级ID
+	SchoolYear int    `form:"school_year"` // 学年，可选
+	Semester   string `form:"semester"` // 学期，可选
 }
 
 type GetTeacherCourseListReq {
-	AdminID    int64  `json:"admin_id"` // 管理员ID
-	TeacherID  string `json:"teacher_id"` // 教师工号
-	SchoolYear int    `json:"school_year"` // 学年，可选
-	Semester   string `json:"semester"` // 学期，可选
+	AdminID    int64  `form:"admin_id"` // 管理员ID
+	TeacherID  string `form:"teacher_id"` // 教师工号
+	SchoolYear int    `form:"school_year"` // 学年，可选
+	Semester   string `form:"semester"` // 学期，可选
 }
 
 type GetCourseListResp {
@@ -314,8 +314,8 @@ type GetScoreListReq {
 }
 
 type DeleteScoreReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 成绩表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 成绩表主键
 }
 
 type ScoreListItem {
@@ -351,19 +351,19 @@ type UpdateTeachingReq {
 }
 
 type GetTeachingReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 授课表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 授课表主键
 }
 
 type GetTeachingListReq {
-	AdminID   int64  `json:"admin_id"` // 管理员ID
-	TeacherID string `json:"teacher_id"` // 教师工号，可选
-	CourseID  int64  `json:"course_id"` // 课程ID，可选
+	AdminID   int64  `form:"admin_id"` // 管理员ID
+	TeacherID string `form:"teacher_id"` // 教师工号，可选
+	CourseID  int64  `form:"course_id"` // 课程ID，可选
 }
 
 type DeleteTeachingReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"` // 授课表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 授课表主键
 }
 
 type TeachingListItem {
@@ -383,7 +383,7 @@ type GetTeachingResp {
 }
 
 type GetProvinceListReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetProvinceListResp {
@@ -396,8 +396,8 @@ type ProvinceItem {
 }
 
 type GetCityListReq {
-	AdminID    int64 `json:"admin_id"` // 管理员ID
-	ProvinceID int64 `json:"province_id"` // 省份ID
+	AdminID    int64 `form:"admin_id"` // 管理员ID
+	ProvinceID int64 `form:"province_id"` // 省份ID
 }
 
 type GetCityListResp {
@@ -411,9 +411,9 @@ type CityItem {
 }
 
 type GetCourseScoreDistributionReq {
-	AdminID    int64 `json:"admin_id"` // 管理员ID
-	CourseID   int64 `json:"course_id"` // 课程ID
-	SchoolYear int   `json:"school_year"` // 学年
+	AdminID    int64 `form:"admin_id"` // 管理员ID
+	CourseID   int64 `form:"course_id"` // 课程ID
+	SchoolYear int   `form:"school_year"` // 学年
 }
 
 type GetCourseScoreDistributionResp {
@@ -426,9 +426,9 @@ type ScoreDistributionItem {
 }
 
 type GetGpaRankReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"department_id"` // 对象ID
-	Type    int64 `json:"type"` // 排名类型 1:专业 2:班级
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"department_id"` // 对象ID
+	Type    int64 `form:"type"` // 排名类型 1:专业 2:班级
 }
 
 type GetGPARankResp {
@@ -445,7 +445,7 @@ type GPARankItem {
 }
 
 type GetAvgScoreReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetAvgScoreResp {
@@ -456,9 +456,9 @@ type GetAvgScoreResp {
 }
 
 type GetCourseAllStudentScoreReq {
-	AdminID    int64  `json:"admin_id"` // 管理员ID
-	CourseName string `json:"course_name"` // 课程名称
-	SchoolYear int64  `json:"school_year"` // 学年
+	AdminID    int64  `form:"admin_id"` // 管理员ID
+	CourseName string `form:"course_name"` // 课程名称
+	SchoolYear int64  `form:"school_year"` // 学年
 }
 
 type GetCourseAllStudentScoreResp {
@@ -476,7 +476,7 @@ type StudentScoreItem {
 }
 
 type GetTeacherStatisticsReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetTeacherStatisticsResp {
@@ -491,7 +491,7 @@ type GetTeacherStatisticsResp {
 }
 
 type GetCityStudentCountReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetCityStudentCountResp {
@@ -503,7 +503,7 @@ type GetCityStudentCountResp {
 }
 
 type GetCityGpaTopTenCountReq {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetCityGpaTopTenCountResp {
@@ -682,4 +682,3 @@ service StudentManagement {
 	@handler GetCityGpaTopTenCount
 	get /admin/city/gpa/top/ten/count (GetCityGpaTopTenCountReq) returns (GetCityGpaTopTenCountResp)
 }
-

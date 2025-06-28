@@ -4,7 +4,7 @@
 package types
 
 type GetCourseAvgScoreReq struct {
-	TeacherID int64 `json:"teacher_id"` // 教师ID
+	TeacherID int64 `form:"teacher_id"` // 教师ID
 }
 
 type GetCourseByTeacherResp struct {
@@ -12,10 +12,10 @@ type GetCourseByTeacherResp struct {
 }
 
 type GetCourseRankReq struct {
-	TeacherID int64 `json:"teacher_id"` // 教师ID
-	CourseID  int64 `json:"course_id"`  // 课程ID
-	Year      int64 `json:"year"`       // 学年
-	Semester  int64 `json:"semester"`   // 学期
+	TeacherID int64 `form:"teacher_id"` // 教师ID
+	CourseID  int64 `form:"course_id"`  // 课程ID
+	Year      int64 `form:"year"`       // 学年
+	Semester  int64 `form:"semester"`   // 学期
 }
 
 type GetCourseRankResp struct {
@@ -23,10 +23,10 @@ type GetCourseRankResp struct {
 }
 
 type GetCourseStudentListReq struct {
-	TeacherID int64 `json:"teacher_id"`        // 教师ID
-	CourseID  int64 `json:"course_id"`         // 课程ID
-	Year      int64 `json:"year,optional"`     // 学年
-	Semester  int64 `json:"semester,optional"` // 学期
+	TeacherID int64 `form:"teacher_id"`        // 教师ID
+	CourseID  int64 `form:"course_id"`         // 课程ID
+	Year      int64 `form:"year,optional"`     // 学年
+	Semester  int64 `form:"semester,optional"` // 学期
 }
 
 type GetCourseStudentListResp struct {
@@ -34,8 +34,8 @@ type GetCourseStudentListResp struct {
 }
 
 type GetStudentByTeacherReq struct {
-	TeacherID int64  `json:"teacher_id"` // 教师ID
-	StudentID string `json:"student_id"` // 学生ID
+	TeacherID int64  `form:"teacher_id"` // 教师ID
+	StudentID string `form:"student_id"` // 学生ID
 }
 
 type GetStudentByTeacherResp struct {
@@ -58,13 +58,13 @@ type GetTeacherCourseAvgScoreResp struct {
 }
 
 type GetTeacherCourseByTeacherReq struct {
-	TeacherID int64 `json:"teacher_id"`        // 教师ID
-	Year      int64 `json:"year,optional"`     // 学年
-	Semester  int64 `json:"semester,optional"` // 学期
+	TeacherID int64 `form:"teacher_id"`        // 教师ID
+	Year      int64 `form:"year,optional"`     // 学年
+	Semester  int64 `form:"semester,optional"` // 学期
 }
 
 type GetTeacherReq struct {
-	ID int64 `json:"id"` // 教师ID
+	ID int64 `form:"id"` // 教师ID
 }
 
 type GetTeacherResp struct {

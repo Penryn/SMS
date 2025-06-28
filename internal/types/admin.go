@@ -55,37 +55,37 @@ type CreateTeachingReq struct {
 }
 
 type DeleteClassReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 班级ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID
 }
 
 type DeleteCourseReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 课程ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 课程ID
 }
 
 type DeleteDepartmentReq struct {
-	AdminID      int64 `json:"admin_id"`      // 管理员ID
-	DepartmentID int64 `json:"department_id"` // 部门ID
+	AdminID      int64 `form:"admin_id"`      // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 部门ID
 }
 
 type DeleteStudentReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 学生表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 学生表主键
 }
 
 type DeleteTeacherReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 教师表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 教师表主键
 }
 
 type DeleteTeachingReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 授课表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 授课表主键
 }
 
 type GetAvgScoreReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetAvgScoreResp struct {
@@ -96,7 +96,7 @@ type GetAvgScoreResp struct {
 }
 
 type GetCityGpaTopTenCountReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetCityGpaTopTenCountResp struct {
@@ -106,8 +106,8 @@ type GetCityGpaTopTenCountResp struct {
 }
 
 type GetCityListReq struct {
-	AdminID    int64 `json:"admin_id"`    // 管理员ID
-	ProvinceID int64 `json:"province_id"` // 省份ID
+	AdminID    int64 `form:"admin_id"`    // 管理员ID
+	ProvinceID int64 `form:"province_id"` // 省份ID
 }
 
 type GetCityListResp struct {
@@ -115,7 +115,7 @@ type GetCityListResp struct {
 }
 
 type GetCityStudentCountReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetCityStudentCountResp struct {
@@ -127,15 +127,15 @@ type GetCityStudentCountResp struct {
 }
 
 type GetClassCourseListReq struct {
-	AdminID    int64  `json:"admin_id"`    // 管理员ID
-	ClassID    int64  `json:"class_id"`    // 班级ID
-	SchoolYear int    `json:"school_year"` // 学年，可选
-	Semester   string `json:"semester"`    // 学期，可选
+	AdminID    int64  `form:"admin_id"`    // 管理员ID
+	ClassID    int64  `form:"class_id"`    // 班级ID
+	SchoolYear int    `form:"school_year"` // 学年，可选
+	Semester   string `form:"semester"`    // 学期，可选
 }
 
 type GetClassListReq struct {
-	AdminID      int64 `json:"admin_id"`      // 管理员ID
-	DepartmentID int64 `json:"department_id"` // 所属专业ID，可选
+	AdminID      int64 `form:"admin_id"`      // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 所属专业ID，可选
 }
 
 type GetClassListResp struct {
@@ -143,8 +143,8 @@ type GetClassListResp struct {
 }
 
 type GetClassReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 班级ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID
 }
 
 type GetClassResp struct {
@@ -154,9 +154,9 @@ type GetClassResp struct {
 }
 
 type GetCourseAllStudentScoreReq struct {
-	AdminID    int64  `json:"admin_id"`    // 管理员ID
-	CourseName string `json:"course_name"` // 课程名称
-	SchoolYear int64  `json:"school_year"` // 学年
+	AdminID    int64  `form:"admin_id"`    // 管理员ID
+	CourseName string `form:"course_name"` // 课程名称
+	SchoolYear int64  `form:"school_year"` // 学年
 }
 
 type GetCourseAllStudentScoreResp struct {
@@ -175,8 +175,8 @@ type GetCourseByAdminResp struct {
 }
 
 type GetCourseListReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 归属班级，可选
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 归属班级，可选
 }
 
 type GetCourseListResp struct {
@@ -184,14 +184,14 @@ type GetCourseListResp struct {
 }
 
 type GetCourseReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 课程ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 课程ID
 }
 
 type GetCourseScoreDistributionReq struct {
-	AdminID    int64 `json:"admin_id"`    // 管理员ID
-	CourseID   int64 `json:"course_id"`   // 课程ID
-	SchoolYear int   `json:"school_year"` // 学年
+	AdminID    int64 `form:"admin_id"`    // 管理员ID
+	CourseID   int64 `form:"course_id"`   // 课程ID
+	SchoolYear int   `form:"school_year"` // 学年
 }
 
 type GetCourseScoreDistributionResp struct {
@@ -199,7 +199,7 @@ type GetCourseScoreDistributionResp struct {
 }
 
 type GetDepartmentListReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetDepartmentListResp struct {
@@ -207,8 +207,8 @@ type GetDepartmentListResp struct {
 }
 
 type GetDepartmentReq struct {
-	AdminID      int64 `json:"admin_id"`      // 管理员ID
-	DepartmentID int64 `json:"department_id"` // 部门ID
+	AdminID      int64 `form:"admin_id"`      // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 部门ID
 }
 
 type GetDepartmentResp struct {
@@ -221,13 +221,13 @@ type GetGPARankResp struct {
 }
 
 type GetGpaRankReq struct {
-	AdminID int64 `json:"admin_id"`      // 管理员ID
-	ID      int64 `json:"department_id"` // 对象ID
-	Type    int64 `json:"type"`          // 排名类型 1:专业 2:班级
+	AdminID int64 `form:"admin_id"`      // 管理员ID
+	ID      int64 `form:"department_id"` // 对象ID
+	Type    int64 `form:"type"`          // 排名类型 1:专业 2:班级
 }
 
 type GetProvinceListReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetProvinceListResp struct {
@@ -235,8 +235,8 @@ type GetProvinceListResp struct {
 }
 
 type GetStudentByAdminReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 学生表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 学生表主键
 }
 
 type GetStudentByAdminResp struct {
@@ -250,8 +250,8 @@ type GetStudentByAdminResp struct {
 }
 
 type GetStudentListReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ClassID int64 `json:"class_id"` // 班级ID，可选
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID，可选
 }
 
 type GetStudentListResp struct {
@@ -259,8 +259,8 @@ type GetStudentListResp struct {
 }
 
 type GetTeacherByAdminReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 教师表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 教师表主键
 }
 
 type GetTeacherByAdminResp struct {
@@ -275,14 +275,14 @@ type GetTeacherByAdminResp struct {
 }
 
 type GetTeacherCourseListReq struct {
-	AdminID    int64  `json:"admin_id"`    // 管理员ID
-	TeacherID  string `json:"teacher_id"`  // 教师工号
-	SchoolYear int    `json:"school_year"` // 学年，可选
-	Semester   string `json:"semester"`    // 学期，可选
+	AdminID    int64  `form:"admin_id"`    // 管理员ID
+	TeacherID  string `form:"teacher_id"`  // 教师工号
+	SchoolYear int    `form:"school_year"` // 学年，可选
+	Semester   string `form:"semester"`    // 学期，可选
 }
 
 type GetTeacherListReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetTeacherListResp struct {
@@ -290,7 +290,7 @@ type GetTeacherListResp struct {
 }
 
 type GetTeacherStatisticsReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
+	AdminID int64 `form:"admin_id"` // 管理员ID
 }
 
 type GetTeacherStatisticsResp struct {
@@ -305,9 +305,9 @@ type GetTeacherStatisticsResp struct {
 }
 
 type GetTeachingListReq struct {
-	AdminID   int64  `json:"admin_id"`   // 管理员ID
-	TeacherID string `json:"teacher_id"` // 教师工号，可选
-	CourseID  int64  `json:"course_id"`  // 课程ID，可选
+	AdminID   int64  `form:"admin_id"`   // 管理员ID
+	TeacherID string `form:"teacher_id"` // 教师工号，可选
+	CourseID  int64  `form:"course_id"`  // 课程ID，可选
 }
 
 type GetTeachingListResp struct {
@@ -315,8 +315,8 @@ type GetTeachingListResp struct {
 }
 
 type GetTeachingReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 授课表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 授课表主键
 }
 
 type GetTeachingResp struct {

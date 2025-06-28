@@ -69,8 +69,8 @@ type CreateScoreReq struct {
 }
 
 type DeleteScoreReq struct {
-	AdminID int64 `json:"admin_id"` // 管理员ID
-	ID      int64 `json:"id"`       // 成绩表主键
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"`       // 成绩表主键
 }
 
 type DepartmentListItem struct {

@@ -4,10 +4,10 @@
 package types
 
 type GetClassCourseReq struct {
-	ClassID   int64  `json:"class_id"`          // 班级ID
-	Year      int64  `json:"year,optional"`     // 学年
-	Semester  int64  `json:"semester,optional"` // 学期
-	StudentID string `json:"student_id"`        // 学生ID 如果传了代表查询该学生的可选课程
+	ClassID   int64  `form:"class_id"`          // 班级ID
+	Year      int64  `form:"year,optional"`     // 学年
+	Semester  int64  `form:"semester,optional"` // 学期
+	StudentID string `form:"student_id"`        // 学生ID 如果传了代表查询该学生的可选课程
 }
 
 type GetCourseResp struct {
@@ -15,7 +15,7 @@ type GetCourseResp struct {
 }
 
 type GetStudentReq struct {
-	ID int64 `json:"id"` // 学生ID
+	ID int64 `form:"id"` // 学生ID
 }
 
 type GetStudentResp struct {
@@ -33,8 +33,8 @@ type GetStudentResp struct {
 }
 
 type GetStudentScoreReq struct {
-	ID   int64 `json:"id"`            // 学生ID
-	Year int64 `json:"year,optional"` // 学年
+	ID   int64 `form:"id"`            // 学生ID
+	Year int64 `form:"year,optional"` // 学年
 }
 
 type GetStudentScoreResp struct {
@@ -42,9 +42,9 @@ type GetStudentScoreResp struct {
 }
 
 type GetTeacherCourseReq struct {
-	TeacherID int64 `json:"teacher_id"`        // 教师ID
-	Year      int64 `json:"year,optional"`     // 学年
-	Semester  int64 `json:"semester,optional"` // 学期
+	TeacherID int64 `form:"teacher_id"`        // 教师ID
+	Year      int64 `form:"year,optional"`     // 学年
+	Semester  int64 `form:"semester,optional"` // 学期
 }
 
 type SelectCourseReq struct {
