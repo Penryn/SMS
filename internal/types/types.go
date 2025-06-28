@@ -18,6 +18,8 @@ type ClassListItem struct {
 type CourseList struct {
 	CourseID   int64         `json:"course_id"`   // 课程ID
 	CourseName string        `json:"course_name"` // 课程名称
+	ClassID    int64         `json:"class_id"`    // 所属班级ID
+	ClassName  string        `json:"class_name"`  // 所属班级名称
 	Credits    float64       `json:"credits"`     // 学分
 	SchoolYear int64         `json:"school_year"` // 学年
 	Semester   int64         `json:"semester"`    // 学期

@@ -35,6 +35,11 @@ type CourseList struct {
 }
 
 func (l *GetClassCourseLogic) GetClassCourse(req *types.GetClassCourseReq) (resp *types.GetCourseResp, err error) {
+	var class model.Class
+	l.svcCtx.DBConn.Raw("SELECT * FROM class WHERE class.id = ?", req.ClassID).Scan(&class)
+	if class == (model.Class{}) {
+		return nil, xerr.WithCode(xerr.ErrClassNotFound, "班级不存在")
+	}
 	courses := make([]CourseList, 0)
 	l.svcCtx.DBConn.Raw("SELECT * FROM select_class_course_schedule(?,?,?)", req.ClassID, req.Year, string(rune('0'+req.Semester))).Scan(&courses)
 	courseList := make([]types.CourseList, 0)
@@ -78,6 +83,8 @@ func (l *GetClassCourseLogic) GetClassCourse(req *types.GetClassCourseReq) (resp
 		courseList = append(courseList, types.CourseList{
 			CourseID:   course.CourseID,
 			CourseName: course.CourseName,
+			ClassID:    class.ID,
+			ClassName:  class.Name,
 			Credits:    course.Credit,
 			SchoolYear: course.SchoolYear,
 			Semester:   course.Semester,
