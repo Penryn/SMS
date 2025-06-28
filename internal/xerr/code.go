@@ -34,3 +34,15 @@ const (
 	ErrCityNotFound      Code = iota + 400001 // 城市不存在
 	ErrCityAlreadyExists                      // 城市已存在
 )
+
+// score err
+const (
+	ErrScoreNotFound      Code = iota + 500001 // 成绩信息不存在
+	ErrScoreAlreadyExists                      // 成绩信息已存在
+)
+
+// course err
+const (
+	ErrCourseNotFound      Code = iota + 600001 // 课程信息不存在
+	ErrCourseAlreadyExists                      // 课程信息已存在
+)

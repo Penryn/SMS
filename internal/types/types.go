@@ -121,7 +121,7 @@ type ScoreDistributionItem struct {
 
 type ScoreList struct {
 	CourseID       int64   `json:"course_id"`       // 课程ID
-	CourceName     string  `json:"course_name"`     // 课程名称
+	CourseName     string  `json:"course_name"`     // 课程名称
 	Score          float64 `json:"score"`           // 成绩
 	Credits        float64 `json:"credits"`         // 学分
 	RetakeRequired bool    `json:"retake_required"` // 是否需要重修
