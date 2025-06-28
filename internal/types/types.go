@@ -31,8 +31,10 @@ type CourseList struct {
 type CourseListByTeacher struct {
 	CourseID   int64                  `json:"course_id"`   // 课程ID
 	CourseName string                 `json:"course_name"` // 课程名称
+	ClassID    int64                  `json:"class_id"`    // 所属班级ID
+	ClassName  string                 `json:"class_name"`  // 所属班级名称
 	Credits    float64                `json:"credits"`     // 学分
-	Year       int64                  `json:"year"`        // 学年
+	SchoolYear int64                  `json:"school_year"` // 学年
 	Semester   int64                  `json:"semester"`    // 学期
 	Hours      int64                  `json:"hours"`       // 课时
 	ExamType   string                 `json:"exam_type"`   // 考试类型 1:考试 2:考查
