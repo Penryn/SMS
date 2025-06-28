@@ -1,6 +1,8 @@
 package teacher
 
 import (
+	"StudentManagement/internal/model"
+	"StudentManagement/internal/xerr"
 	"context"
 
 	"StudentManagement/internal/svc"
@@ -25,7 +27,21 @@ func NewGetTeacherLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetTea
 }
 
 func (l *GetTeacherLogic) GetTeacher(req *types.GetTeacherReq) (resp *types.GetTeacherResp, err error) {
-	// todo: add your logic here and delete this line
+	var teacher model.Teacher
+	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.ID).Scan(&teacher)
+	if teacher == (model.Teacher{}) {
+		return nil, xerr.WithCode(xerr.ErrTeacherNotFound, "教师信息不存在")
+	}
+	resp = &types.GetTeacherResp{
+		ID:        teacher.ID,
+		TeacherID: teacher.TeacherID,
+		Name:      teacher.Name,
+		Gender:    teacher.Gender,
+		Age:       teacher.Age,
+		Title:     teacher.Title,
+		Phone:     teacher.Phone,
+		IsAdmin:   teacher.IsAdmin,
+	}
 
 	return
 }
