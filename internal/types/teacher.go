@@ -40,10 +40,7 @@ type GetStudentByTeacherResp struct {
 }
 
 type GetTeacherCourseAvgScoreResp struct {
-	CourseName string  `json:"course_name"` // 课程名称
-	ClassName  string  `json:"class_name"`  // 班级名称
-	SchoolYear int64   `json:"school_year"` // 学年
-	AvgScore   float64 `json:"avg_score"`   // 平均成绩
+	AvgScores []GetTeacherCourseAvgScoreItem `json:"avg_scores"` // 平均成绩列表
 }
 
 type GetTeacherCourseByTeacherReq struct {

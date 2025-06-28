@@ -102,6 +102,10 @@ type GetCourseStudentListItem   {
 }
 
 type GetTeacherCourseAvgScoreResp   {
+    AvgScores []GetTeacherCourseAvgScoreItem `json:"avg_scores"` // 平均成绩列表
+}
+
+type GetTeacherCourseAvgScoreItem   {
     CourseName string  `json:"course_name"` // 课程名称
     ClassName  string  `json:"class_name"`  // 班级名称
     SchoolYear int64   `json:"school_year"` // 学年

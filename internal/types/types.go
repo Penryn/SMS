@@ -132,6 +132,13 @@ type GetScoreResp struct {
 	Score     float64 `json:"score"`      // 分数
 }
 
+type GetTeacherCourseAvgScoreItem struct {
+	CourseName string  `json:"course_name"` // 课程名称
+	ClassName  string  `json:"class_name"`  // 班级名称
+	SchoolYear int64   `json:"school_year"` // 学年
+	AvgScore   float64 `json:"avg_score"`   // 平均成绩
+}
+
 type ProvinceItem struct {
 	ID   int64  `json:"id"`   // 省份ID
 	Name string `json:"name"` // 省份名称
