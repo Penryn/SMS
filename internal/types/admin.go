@@ -12,9 +12,9 @@ type CreateClassReq struct {
 type CreateCourseReq struct {
 	AdminID    int64   `json:"admin_id"`    // 管理员ID
 	Name       string  `json:"name"`        // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64   `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"`    // 开课学期
-	Hours      int     `json:"hours"`       // 学时
+	Hours      int64   `json:"hours"`       // 学时
 	Credit     float64 `json:"credit"`      // 学分
 	ClassID    int64   `json:"class_id"`    // 归属班级
 	ExamType   string  `json:"exam_type"`   // 考核方式
@@ -157,9 +157,9 @@ type GetCourseAllStudentScoreResp struct {
 type GetCourseByAdminResp struct {
 	ID         int64   `json:"id"`          // 课程ID
 	Name       string  `json:"name"`        // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64   `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"`    // 开课学期
-	Hours      int     `json:"hours"`       // 学时
+	Hours      int64   `json:"hours"`       // 学时
 	Credit     float64 `json:"credit"`      // 学分
 	ClassID    int64   `json:"class_id"`    // 归属班级
 	ExamType   string  `json:"exam_type"`   // 考核方式
@@ -182,11 +182,15 @@ type GetCourseReq struct {
 type GetCourseScoreDistributionReq struct {
 	AdminID    int64 `form:"admin_id"`    // 管理员ID
 	CourseID   int64 `form:"course_id"`   // 课程ID
-	SchoolYear int   `form:"school_year"` // 学年
+	SchoolYear int64 `form:"school_year"` // 学年
 }
 
 type GetCourseScoreDistributionResp struct {
 	Distribution []ScoreDistributionItem `json:"distribution"` // 成绩分布
+}
+
+type GetCoursesResp struct {
+	List []CourseListItem `json:"list"` // 课程列表
 }
 
 type GetDepartmentListReq struct {
@@ -320,9 +324,9 @@ type UpdateCourseReq struct {
 	AdminID    int64   `json:"admin_id"`    // 管理员ID
 	ID         int64   `json:"id"`          // 课程ID
 	Name       string  `json:"name"`        // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64   `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"`    // 开课学期
-	Hours      int     `json:"hours"`       // 学时
+	Hours      int64   `json:"hours"`       // 学时
 	Credit     float64 `json:"credit"`      // 学分
 	ClassID    int64   `json:"class_id"`    // 归属班级
 	ExamType   string  `json:"exam_type"`   // 考核方式

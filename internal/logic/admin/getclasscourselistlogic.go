@@ -80,9 +80,9 @@ func (l *GetClassCourseListLogic) GetClassCourseList(req *types.GetClassCourseLi
 			ExamType:   course.ExamType,
 			Teachers:   teachers,
 		})
-		resp = &types.GetCourseListResp{
-			List: courseList,
-		}
+	}
+	resp = &types.GetCourseListResp{
+		List: courseList,
 	}
 	return
 }

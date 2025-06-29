@@ -213,9 +213,9 @@ type GetTeacherByAdminResp {
 type CreateCourseReq {
 	AdminID    int64   `json:"admin_id"` // 管理员ID
 	Name       string  `json:"name"` // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64     `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"` // 开课学期
-	Hours      int     `json:"hours"` // 学时
+	Hours      int64     `json:"hours"` // 学时
 	Credit     float64 `json:"credit"` // 学分
 	ClassID    int64   `json:"class_id"` // 归属班级
 	ExamType   string  `json:"exam_type"` // 考核方式
@@ -225,9 +225,9 @@ type UpdateCourseReq {
 	AdminID    int64   `json:"admin_id"` // 管理员ID
 	ID         int64   `json:"id"` // 课程ID
 	Name       string  `json:"name"` // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64     `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"` // 开课学期
-	Hours      int     `json:"hours"` // 学时
+	Hours      int64     `json:"hours"` // 学时
 	Credit     float64 `json:"credit"` // 学分
 	ClassID    int64   `json:"class_id"` // 归属班级
 	ExamType   string  `json:"exam_type"` // 考核方式
@@ -251,9 +251,9 @@ type DeleteCourseReq {
 type CourseListItem {
 	ID         int64   `json:"id"` // 课程ID
 	Name       string  `json:"name"` // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64     `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"` // 开课学期
-	Hours      int     `json:"hours"` // 学时
+	Hours      int64     `json:"hours"` // 学时
 	Credit     float64 `json:"credit"` // 学分
 	ClassID    int64   `json:"class_id"` // 归属班级
 	ExamType   string  `json:"exam_type"` // 考核方式
@@ -277,6 +277,10 @@ type GetCourseListResp {
 	List []GetCourseListItem `json:"list"` // 课程列表
 }
 
+type GetCoursesResp {
+	List []CourseListItem `json:"list"` // 课程列表
+}
+
 type GetCourseListItem {
 	CourseID   int64         `json:"course_id"`
 	CourseName string        `json:"course_name"`
@@ -298,9 +302,9 @@ type TeacherItem{
 type GetCourseByAdminResp {
 	ID         int64   `json:"id"` // 课程ID
 	Name       string  `json:"name"` // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64     `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"` // 开课学期
-	Hours      int     `json:"hours"` // 学时
+	Hours      int64     `json:"hours"` // 学时
 	Credit     float64 `json:"credit"` // 学分
 	ClassID    int64   `json:"class_id"` // 归属班级
 	ExamType   string  `json:"exam_type"` // 考核方式
@@ -431,7 +435,7 @@ type CityItem {
 type GetCourseScoreDistributionReq {
 	AdminID    int64 `form:"admin_id"` // 管理员ID
 	CourseID   int64 `form:"course_id"` // 课程ID
-	SchoolYear int   `form:"school_year"` // 学年
+	SchoolYear int64   `form:"school_year"` // 学年
 }
 
 type GetCourseScoreDistributionResp {
@@ -646,7 +650,7 @@ service StudentManagement {
 
 	@doc "获取课程列表接口"
 	@handler GetCourseList
-	get /admin/courses (GetCourseListReq) returns (GetCourseListResp)
+	get /admin/courses (GetCourseListReq) returns (GetCoursesResp)
 
 	@doc "删除课程接口"
 	@handler DeleteCourse

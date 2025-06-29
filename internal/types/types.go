@@ -44,9 +44,9 @@ type CourseListByTeacher struct {
 type CourseListItem struct {
 	ID         int64   `json:"id"`          // 课程ID
 	Name       string  `json:"name"`        // 课程名称
-	SchoolYear int     `json:"school_year"` // 开课年份
+	SchoolYear int64   `json:"school_year"` // 开课年份
 	Semester   string  `json:"semester"`    // 开课学期
-	Hours      int     `json:"hours"`       // 学时
+	Hours      int64   `json:"hours"`       // 学时
 	Credit     float64 `json:"credit"`      // 学分
 	ClassID    int64   `json:"class_id"`    // 归属班级
 	ExamType   string  `json:"exam_type"`   // 考核方式
@@ -195,11 +195,16 @@ type ScoreDistributionItem struct {
 }
 
 type ScoreList struct {
-	CourseID       int64   `json:"course_id"`       // 课程ID
-	CourseName     string  `json:"course_name"`     // 课程名称
-	Score          float64 `json:"score"`           // 成绩
-	Credits        float64 `json:"credits"`         // 学分
-	RetakeRequired bool    `json:"retake_required"` // 是否需要重修
+	CourseID       int64         `json:"course_id"`       // 课程ID
+	CourseName     string        `json:"course_name"`     // 课程名称
+	SchoolYear     int64         `json:"school_year"`     // 学年
+	Semester       string        `json:"semester"`        // 学期
+	Hours          int64         `json:"hours"`           // 课时
+	ExamType       string        `json:"exam_type"`       // 考试类型 1:考试 2:考查
+	TeacherList    []TeacherList `json:"teachers"`        // 教师列表
+	Score          float64       `json:"score"`           // 成绩
+	Credits        float64       `json:"credits"`         // 学分
+	RetakeRequired bool          `json:"retake_required"` // 是否需要重修
 }
 
 type ScoreListItem struct {

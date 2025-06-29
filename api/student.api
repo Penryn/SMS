@@ -1,90 +1,95 @@
 syntax = "v1"
 
-type UpdateStudentReq   {
-    ID      int64 `json:"id"`               // 学生ID 用来指定要更新的学生
-    Name    string `json:"name,optional"`            // 姓名
-    Gender  string `json:"gender,optional"`          // 性别
-    Age     int64 `json:"age,optional"`              // 年龄
-    CityID  int64 `json:"city_id,optionalF"`          // 城市ID
+type UpdateStudentReq {
+    ID int64 `json:"id"`                             // 学生ID 用来指定要更新的学生
+    Name string `json:"name,optional"`               // 姓名
+    Gender string `json:"gender,optional"`           // 性别
+    Age int64 `json:"age,optional"`                  // 年龄
+    CityID int64 `json:"city_id,optionalF"`          // 城市ID
 }
 
-type GetStudentReq   {
+type GetStudentReq {
     ID int64 `form:"id"` // 学生ID
 }
 
-type GetStudentScoreReq   {
-    ID      int64 `form:"id"`       // 学生ID
-    Year    int64 `form:"year,optional"`     // 学年
+type GetStudentScoreReq {
+    ID int64 `form:"id"`                  // 学生ID
+    Year int64 `form:"year,optional"`     // 学年
 }
 
-type GetClassCourseReq   {
-    ClassID int64 `form:"class_id"` // 班级ID
-    Year    int64 `form:"year"` // 学年
-    Semester int64 `form:"semester"` // 学期
+type GetClassCourseReq {
+    ClassID int64 `form:"class_id"`              // 班级ID
+    Year int64 `form:"year"`                     // 学年
+    Semester int64 `form:"semester"`             // 学期
     StudentID int64 `form:"student_id,optional"` // 学生ID 如果传了代表查询该学生的可选课程
 }
 
-type GetTeacherCourseReq   {
-    TeacherID int64 `form:"teacher_id"` // 教师ID
-    Year      int64 `form:"year,optional"`     // 学年
-    Semester  int64 `form:"semester,optional"` // 学期
+type GetTeacherCourseReq {
+    TeacherID int64 `form:"teacher_id"`       // 教师ID
+    Year int64 `form:"year,optional"`         // 学年
+    Semester int64 `form:"semester,optional"` // 学期
 }
 
-type SelectCourseReq   {
+type SelectCourseReq {
     StudentID int64 `json:"student_id"` // 学生ID
-    CourseID  int64  `json:"course_id"`  // 课程ID
+    CourseID int64 `json:"course_id"`   // 课程ID
 }
 
 
 
 
-type GetStudentResp   {
-    ID           int64   `json:"id"`            // 学生ID
-    StudentID    string  `json:"student_id"`    // 学号
-    Name         string  `json:"name"`          // 姓名
-    Gender       string  `json:"gender"`        // 性别
-    Age          int64   `json:"age"`           // 年龄
-    CityID       int64   `json:"city_id"`       // 生源地城市编号
-    CityName     string  `json:"city_name"`     // 生源地城市名称
-    ClassID      int64   `json:"class_id"`      // 所属班级编号
-    ClassName    string  `json:"class_name"`    // 所属班级名称
-    GPA          float64 `json:"gpa"`           // 学生平均绩点
+type GetStudentResp {
+    ID int64 `json:"id"`                        // 学生ID
+    StudentID string `json:"student_id"`        // 学号
+    Name string `json:"name"`                   // 姓名
+    Gender string `json:"gender"`               // 性别
+    Age int64 `json:"age"`                      // 年龄
+    CityID int64 `json:"city_id"`               // 生源地城市编号
+    CityName string `json:"city_name"`          // 生源地城市名称
+    ClassID int64 `json:"class_id"`             // 所属班级编号
+    ClassName string `json:"class_name"`        // 所属班级名称
+    GPA float64 `json:"gpa"`                    // 学生平均绩点
     TotalCredits float64 `json:"total_credits"` // 已修总学分
 }
 
-type GetStudentScoreResp   {
-    Scores  []ScoreList `json:"scores"`  // 成绩列表
+type GetStudentScoreResp {
+    Scores []ScoreList `json:"scores"`  // 成绩列表
 }
 
-type ScoreList   {
-    CourseID        int64   `json:"course_id"`          // 课程ID
-    CourseName      string  `json:"course_name"`        // 课程名称
-    Score           float64 `json:"score"`              // 成绩
-    Credits         float64 `json:"credits"`            // 学分
-    RetakeRequired  bool    `json:"retake_required"`    // 是否需要重修
+type ScoreList {
+    CourseID int64 `json:"course_id"`                // 课程ID
+    CourseName string `json:"course_name"`           // 课程名称
+    SchoolYear int64 `json:"school_year"`            // 学年
+    Semester string `json:"semester"`                // 学期
+    Hours int64 `json:"hours"`                       // 课时
+    ExamType string `json:"exam_type"`               // 考试类型 1:考试 2:考查
+    TeacherList []TeacherList `json:"teachers"`      // 教师列表
+    Score float64 `json:"score"`                     // 成绩
+    Credits float64 `json:"credits"`                 // 学分
+    RetakeRequired bool `json:"retake_required"`     // 是否需要重修
 }
 
-type GetCourseResp   {
+type GetCourseResp {
     Courses []CourseList `json:"courses"` // 课程列表
 }
 
-type CourseList   {
-    CourseID   int64   `json:"course_id"`    // 课程ID
-    CourseName string  `json:"course_name"`  // 课程名称
-    ClassID    int64   `json:"class_id"`     // 所属班级ID
-    ClassName  string  `json:"class_name"`   // 所属班级名称
-    Credits    float64 `json:"credits"`      // 学分
-    SchoolYear       int64   `json:"school_year"`         // 学年
-    Semester   int64   `json:"semester"`     // 学期
-    Hours      int64   `json:"hours"`        // 课时
-    ExamType   string  `json:"exam_type"`    // 考试类型 1:考试 2:考查
-    Teachers   []TeacherList `json:"teachers"` // 教师列表
+type CourseList {
+    CourseID int64 `json:"course_id"`             // 课程ID
+    CourseName string `json:"course_name"`        // 课程名称
+    ClassID int64 `json:"class_id"`               // 所属班级ID
+    ClassName string `json:"class_name"`          // 所属班级名称
+    Credits float64 `json:"credits"`              // 学分
+    SchoolYear int64 `json:"school_year"`         // 学年
+    Semester int64 `json:"semester"`              // 学期
+    Hours int64 `json:"hours"`                    // 课时
+    ExamType string `json:"exam_type"`            // 考试类型 1:考试 2:考查
+    Teachers []TeacherList `json:"teachers"`      // 教师列表
 }
 
 
 
-type TeacherList   {
-    TeacherID   int64  `json:"teacher_id"`   // 教师ID
+type TeacherList {
+    TeacherID int64 `json:"teacher_id"`      // 教师ID
     TeacherName string `json:"teacher_name"` // 教师姓名
 }
 

@@ -26,7 +26,7 @@ func NewGetCourseListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 	}
 }
 
-func (l *GetCourseListLogic) GetCourseList(req *types.GetCourseListReq) (resp *types.GetCourseListResp, err error) {
+func (l *GetCourseListLogic) GetCourseList(req *types.GetCourseListReq) (resp *types.GetCoursesResp, err error) {
 	var teacher model.Teacher
 	l.svcCtx.DBConn.Raw("SELECT * FROM teacher WHERE id = ?", req.AdminID).Scan(&teacher)
 	if teacher == (model.Teacher{}) {
@@ -50,7 +50,7 @@ func (l *GetCourseListLogic) GetCourseList(req *types.GetCourseListReq) (resp *t
 			ExamType:   course.ExamType,
 		})
 	}
-	resp = &types.GetCourseListResp{
+	resp = &types.GetCoursesResp{
 		List: courses,
 	}
 	return

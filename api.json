@@ -492,7 +492,7 @@
             "in": "query",
             "required": true,
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           }
         ],
         "tags": [
@@ -556,7 +556,7 @@
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/GetCourseListResp"
+              "$ref": "#/definitions/GetCoursesResp"
             }
           }
         },
@@ -1980,7 +1980,7 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 开课年份"
         },
         "semester": {
@@ -1989,7 +1989,7 @@
         },
         "hours": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学时"
         },
         "credit": {
@@ -2122,7 +2122,7 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 开课年份"
         },
         "semester": {
@@ -2131,7 +2131,7 @@
         },
         "hours": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学时"
         },
         "credit": {
@@ -2974,7 +2974,7 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 开课年份"
         },
         "semester": {
@@ -2983,7 +2983,7 @@
         },
         "hours": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学时"
         },
         "credit": {
@@ -3221,7 +3221,7 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学年"
         }
       },
@@ -3313,6 +3313,22 @@
       "title": "GetCourseStudentListResp",
       "required": [
         "students"
+      ]
+    },
+    "GetCoursesResp": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CourseListItem"
+          },
+          "description": " 课程列表"
+        }
+      },
+      "title": "GetCoursesResp",
+      "required": [
+        "list"
       ]
     },
     "GetDepartmentListReq": {
@@ -4409,6 +4425,31 @@
           "type": "string",
           "description": " 课程名称"
         },
+        "school_year": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 学年"
+        },
+        "semester": {
+          "type": "string",
+          "description": " 学期"
+        },
+        "hours": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 课时"
+        },
+        "exam_type": {
+          "type": "string",
+          "description": " 考试类型 1:考试 2:考查"
+        },
+        "teachers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TeacherList"
+          },
+          "description": " 教师列表"
+        },
         "score": {
           "type": "number",
           "format": "double",
@@ -4429,6 +4470,11 @@
       "required": [
         "course_id",
         "course_name",
+        "school_year",
+        "semester",
+        "hours",
+        "exam_type",
+        "teachers",
         "score",
         "credits",
         "retake_required"
@@ -4792,7 +4838,7 @@
         },
         "school_year": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 开课年份"
         },
         "semester": {
@@ -4801,7 +4847,7 @@
         },
         "hours": {
           "type": "integer",
-          "format": "int32",
+          "format": "int64",
           "description": " 学时"
         },
         "credit": {
