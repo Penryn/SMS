@@ -53,7 +53,7 @@ func (l *GetStudentLogic) GetStudent(req *types.GetStudentReq) (resp *types.GetS
 		GPA:          student.GPA,
 		CityID:       student.CityID,
 		CityName:     city.Name,
-		TotalCredits: student.TotalCredits,
+		TotalCredits: student.Credits,
 	}
 	return
 }

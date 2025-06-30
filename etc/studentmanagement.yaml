@@ -4,8 +4,8 @@ Port: 8888
 
 GaussConf:
   Host: ""
-  Port: 5432
-  User: "gaussdb"
+  Port:
+  User: ""
   Pass: ""
   DBName: ""
   DSN: "host=%s user=%s password=%s dbname=%s port=%d sslmode=disable TimeZone=Asia/Shanghai"

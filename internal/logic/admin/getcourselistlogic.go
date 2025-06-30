@@ -36,7 +36,7 @@ func (l *GetCourseListLogic) GetCourseList(req *types.GetCourseListReq) (resp *t
 		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var courseList []model.Course
-	l.svcCtx.DBConn.Raw("SELECT * FROM course WHERE class_id = ?", req.ClassID).Scan(&courseList)
+	l.svcCtx.DBConn.Raw("SELECT * FROM course").Scan(&courseList)
 	courses := make([]types.CourseListItem, 0, len(courseList))
 	for _, course := range courseList {
 		courses = append(courses, types.CourseListItem{

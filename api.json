@@ -65,14 +65,6 @@
             "required": true,
             "type": "integer",
             "format": "int64"
-          },
-          {
-            "name": "province_id",
-            "description": " 省份ID",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
           }
         ],
         "tags": [
@@ -328,14 +320,6 @@
             "required": true,
             "type": "integer",
             "format": "int64"
-          },
-          {
-            "name": "department_id",
-            "description": " 所属专业ID，可选",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
           }
         ],
         "tags": [
@@ -568,14 +552,6 @@
             "required": true,
             "type": "integer",
             "format": "int64"
-          },
-          {
-            "name": "class_id",
-            "description": " 归属班级，可选",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
           }
         ],
         "tags": [
@@ -802,6 +778,33 @@
         ]
       }
     },
+    "/api/admin/scores": {
+      "get": {
+        "summary": "获取成绩列表接口",
+        "operationId": "GetScoreList",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetScoreListResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "admin_id",
+            "description": " 管理员ID",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/admin/student": {
       "get": {
         "summary": "获取学生信息接口",
@@ -929,14 +932,6 @@
           {
             "name": "admin_id",
             "description": " 管理员ID",
-            "in": "query",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "class_id",
-            "description": " 班级ID，可选",
             "in": "query",
             "required": true,
             "type": "integer",
@@ -1304,21 +1299,6 @@
             "description": " 管理员ID",
             "in": "query",
             "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "teacher_id",
-            "description": " 教师工号，可选",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "course_id",
-            "description": " 课程ID，可选",
-            "in": "query",
-            "required": false,
             "type": "integer",
             "format": "int64"
           }
@@ -2666,17 +2646,11 @@
           "type": "integer",
           "format": "int64",
           "description": " 管理员ID"
-        },
-        "province_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 省份ID"
         }
       },
       "title": "GetCityListReq",
       "required": [
-        "admin_id",
-        "province_id"
+        "admin_id"
       ]
     },
     "GetCityListResp": {
@@ -2831,17 +2805,11 @@
           "type": "integer",
           "format": "int64",
           "description": " 管理员ID"
-        },
-        "department_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 所属专业ID，可选"
         }
       },
       "title": "GetClassListReq",
       "required": [
-        "admin_id",
-        "department_id"
+        "admin_id"
       ]
     },
     "GetClassListResp": {
@@ -3093,17 +3061,11 @@
           "type": "integer",
           "format": "int64",
           "description": " 管理员ID"
-        },
-        "class_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 归属班级，可选"
         }
       },
       "title": "GetCourseListReq",
       "required": [
-        "admin_id",
-        "class_id"
+        "admin_id"
       ]
     },
     "GetCourseListResp": {
@@ -3479,22 +3441,11 @@
           "type": "integer",
           "format": "int64",
           "description": " 管理员ID"
-        },
-        "student_id": {
-          "type": "string",
-          "description": " 学号，可选"
-        },
-        "course_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 课程ID，可选"
         }
       },
       "title": "GetScoreListReq",
       "required": [
-        "admin_id",
-        "student_id",
-        "course_id"
+        "admin_id"
       ]
     },
     "GetScoreListResp": {
@@ -3726,17 +3677,11 @@
           "type": "integer",
           "format": "int64",
           "description": " 管理员ID"
-        },
-        "class_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 班级ID，可选"
         }
       },
       "title": "GetStudentListReq",
       "required": [
-        "admin_id",
-        "class_id"
+        "admin_id"
       ]
     },
     "GetStudentListResp": {
@@ -4254,15 +4199,6 @@
           "type": "integer",
           "format": "int64",
           "description": " 管理员ID"
-        },
-        "teacher_id": {
-          "type": "string",
-          "description": " 教师工号，可选"
-        },
-        "course_id": {
-          "type": "integer",
-          "format": "int64",
-          "description": " 课程ID，可选"
         }
       },
       "title": "GetTeachingListReq",

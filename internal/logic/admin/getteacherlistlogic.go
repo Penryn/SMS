@@ -50,5 +50,7 @@ func (l *GetTeacherListLogic) GetTeacherList(req *types.GetTeacherListReq) (resp
 			IsAdmin:   t.IsAdmin,
 		})
 	}
-	return
+	return &types.GetTeacherListResp{
+		List: teacherList,
+	}, nil
 }

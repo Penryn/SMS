@@ -35,6 +35,9 @@ func (l *CreateTeacherLogic) CreateTeacher(req *types.CreateTeacherReq) error {
 	if teacher.IsAdmin != true {
 		return xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
-	l.svcCtx.DBConn.Raw("INSERT INTO teacher (teacher_id, password,name,gender, age, title, phone) VALUES (?, ?, ?, ?, ?, ?, ?)", req.TeacherID, req.Password, req.Name, req.Gender, req.Age, req.Title, req.Phone).Scan(&teacher)
+	err := l.svcCtx.DBConn.Raw("INSERT INTO teacher (teacher_id, password,name,gender, age, title, phone) VALUES (?, ?, ?, ?, ?, ?, ?)", req.TeacherID, req.Password, req.Name, req.Gender, req.Age, req.Title, req.Phone).Scan(&teacher).Error
+	if err != nil {
+		return xerr.WithCode(xerr.ErrUnknown, "创建教师失败: "+err.Error())
+	}
 	return nil
 }

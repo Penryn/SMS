@@ -36,6 +36,6 @@ func (l *CreateCourseLogic) CreateCourse(req *types.CreateCourseReq) error {
 		return xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var course model.Course
-	l.svcCtx.DBConn.Raw("INSERT INTO course (name, school_year,semester,hours,credit,class_id,exam_type) VALUES (?, ?)", req.Name, req.SchoolYear, req.Semester, req.Hours, req.Credit, req.ClassID, req.ExamType).Scan(&course)
+	l.svcCtx.DBConn.Raw("INSERT INTO course (name, school_year,semester,hours,credit,class_id,exam_type) VALUES (?,?,?,?,?,?,?)", req.Name, req.SchoolYear, req.Semester, req.Hours, req.Credit, req.ClassID, req.ExamType).Scan(&course)
 	return nil
 }

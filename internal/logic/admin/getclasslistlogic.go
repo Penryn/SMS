@@ -36,7 +36,7 @@ func (l *GetClassListLogic) GetClassList(req *types.GetClassListReq) (resp *type
 		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var classList []model.Class
-	l.svcCtx.DBConn.Raw("SELECT * FROM class WHERE department_id = ?", req.DepartmentID).Scan(&classList)
+	l.svcCtx.DBConn.Raw("SELECT * FROM class").Scan(&classList)
 	classes := make([]types.ClassListItem, 0, len(classList))
 	for _, class := range classList {
 		classes = append(classes, types.ClassListItem{

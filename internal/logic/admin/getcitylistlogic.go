@@ -36,7 +36,7 @@ func (l *GetCityListLogic) GetCityList(req *types.GetCityListReq) (resp *types.G
 		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var cityList []model.City
-	l.svcCtx.DBConn.Raw("SELECT * FROM city WHERE province_id = ?", req.ProvinceID).Scan(&cityList)
+	l.svcCtx.DBConn.Raw("SELECT * FROM city").Scan(&cityList)
 	cities := make([]types.CityItem, 0, len(cityList))
 	for _, city := range cityList {
 		cities = append(cities, types.CityItem{

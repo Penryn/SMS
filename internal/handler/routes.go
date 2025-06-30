@@ -163,6 +163,12 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: admin.GetProvinceListHandler(serverCtx),
 			},
 			{
+				// 获取成绩列表接口
+				Method:  http.MethodGet,
+				Path:    "/admin/scores",
+				Handler: admin.GetScoreListHandler(serverCtx),
+			},
+			{
 				// 创建学生接口
 				Method:  http.MethodPost,
 				Path:    "/admin/student",

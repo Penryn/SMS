@@ -36,6 +36,6 @@ func (l *CreateStudentLogic) CreateStudent(req *types.CreateStudentReq) error {
 		return xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var student model.Student
-	l.svcCtx.DBConn.Raw("INSERT INTO student (student_id,password,name,gender,age,city_id,class_id) VALUES (?, ?, ?, ?, ?, ?)", req.StudentID, "", req.Name, req.Gender, req.Age, req.CityID, req.ClassID).Scan(&student)
+	l.svcCtx.DBConn.Raw("INSERT INTO student (student_id,password,name,gender,age,city_id,class_id) VALUES (?, ?, ?, ?, ?, ?,?)", req.StudentID, "", req.Name, req.Gender, req.Age, req.CityID, req.ClassID).Scan(&student)
 	return nil
 }

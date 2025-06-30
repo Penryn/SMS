@@ -60,7 +60,6 @@ type GetClassReq {
 
 type GetClassListReq {
 	AdminID      int64 `form:"admin_id"` // 管理员ID
-	DepartmentID int64 `form:"department_id"` // 所属专业ID，可选
 }
 
 type DeleteClassReq {
@@ -88,7 +87,7 @@ type GetClassResp {
 type CreateStudentReq {
 	AdminID   int64  `json:"admin_id"` // 管理员ID
 	StudentID string `json:"student_id"` // 学号
-	Password  string `json:"password"` // 密码
+	Password  string `json:"password,optional"` // 密码
 	Name      string `json:"name"` // 姓名
 	Gender    string `json:"gender"` // 性别
 	Age       int    `json:"age"` // 年龄
@@ -113,7 +112,6 @@ type GetStudentByAdminReq {
 
 type GetStudentListReq {
 	AdminID int64 `form:"admin_id"` // 管理员ID
-	ClassID int64 `form:"class_id"` // 班级ID，可选
 }
 
 type DeleteStudentReq {
@@ -155,7 +153,6 @@ type CreateTeacherReq {
 	Age       int    `json:"age"` // 年龄
 	Title     string `json:"title"` // 职称
 	Phone     string `json:"phone"` // 联系电话
-	IsAdmin   bool   `json:"is_admin"` // 是否管理员
 }
 
 type UpdateTeacherReq {
@@ -240,7 +237,6 @@ type GetCourseReq {
 
 type GetCourseListReq {
 	AdminID int64 `form:"admin_id"` // 管理员ID
-	ClassID int64 `form:"class_id"` // 归属班级，可选
 }
 
 type DeleteCourseReq {
@@ -330,9 +326,7 @@ type GetScoreReq {
 }
 
 type GetScoreListReq {
-	AdminID   int64  `json:"admin_id"` // 管理员ID
-	StudentID string `json:"student_id"` // 学号，可选
-	CourseID  int64  `json:"course_id"` // 课程ID，可选
+	AdminID   int64  `form:"admin_id"` // 管理员ID
 }
 
 type DeleteScoreReq {
@@ -379,8 +373,6 @@ type GetTeachingReq {
 
 type GetTeachingListReq {
 	AdminID   int64  `form:"admin_id"` // 管理员ID
-	TeacherID string `form:"teacher_id,optional"` // 教师工号，可选
-	CourseID  int64  `form:"course_id,optional"` // 课程ID，可选
 }
 
 type DeleteTeachingReq {
@@ -419,12 +411,13 @@ type ProvinceItem {
 
 type GetCityListReq {
 	AdminID    int64 `form:"admin_id"` // 管理员ID
-	ProvinceID int64 `form:"province_id"` // 省份ID
 }
 
 type GetCityListResp {
 	Cities []CityItem `json:"cities"` // 城市列表
 }
+
+
 
 type CityItem {
 	ID         int64  `json:"id"` // 城市ID
@@ -683,6 +676,10 @@ service StudentManagement {
 	@doc "获取城市列表接口"
 	@handler GetCityList
 	get /admin/cities (GetCityListReq) returns (GetCityListResp)
+
+	@doc "获取成绩列表接口"
+	@handler GetScoreList
+	get /admin/scores (GetScoreListReq) returns (GetScoreListResp)
 
 	@doc "获取课程分数分布接口"
 	@handler GetCourseScoreDistribution

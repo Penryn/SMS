@@ -36,7 +36,7 @@ func (l *GetStudentListLogic) GetStudentList(req *types.GetStudentListReq) (resp
 		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var students []model.Student
-	l.svcCtx.DBConn.Raw("SELECT * FROM student WHERE class_id = ?", req.ClassID).Scan(&students)
+	l.svcCtx.DBConn.Raw("SELECT * FROM student").Scan(&students)
 	studentList := make([]types.StudentListItem, 0, len(students))
 	for _, student := range students {
 		studentList = append(studentList, types.StudentListItem{

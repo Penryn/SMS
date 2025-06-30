@@ -144,16 +144,6 @@ type GetCourseStudentListItem struct {
 	Rank        int64   `json:"rank"`
 }
 
-type GetScoreListReq struct {
-	AdminID   int64  `json:"admin_id"`   // 管理员ID
-	StudentID string `json:"student_id"` // 学号，可选
-	CourseID  int64  `json:"course_id"`  // 课程ID，可选
-}
-
-type GetScoreListResp struct {
-	List []ScoreListItem `json:"list"` // 成绩列表
-}
-
 type GetScoreReq struct {
 	AdminID int64 `json:"admin_id"` // 管理员ID
 	ID      int64 `json:"id"`       // 成绩表主键

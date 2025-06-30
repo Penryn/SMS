@@ -36,7 +36,7 @@ func (l *GetTeachingListLogic) GetTeachingList(req *types.GetTeachingListReq) (r
 		return nil, xerr.WithCode(xerr.ErrUserPermissionDenied, "无权限操作")
 	}
 	var teachings []model.Teaching
-	l.svcCtx.DBConn.Raw("SELECT * FROM teaching WHERE (? = 0 OR teacher_id = ?) AND (? = 0 OR course_id = ?)", req.TeacherID, req.TeacherID, req.CourseID, req.CourseID).Scan(&teachings)
+	l.svcCtx.DBConn.Raw("SELECT * FROM teaching ").Scan(&teachings)
 	teachingList := make([]types.TeachingListItem, 0, len(teachings))
 	for _, teaching := range teachings {
 		teachingList = append(teachingList, types.TeachingListItem{

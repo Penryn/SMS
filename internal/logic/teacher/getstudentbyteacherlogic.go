@@ -58,7 +58,7 @@ func (l *GetStudentByTeacherLogic) GetStudentByTeacher(req *types.GetStudentByTe
 		GPA:          student.GPA,
 		CityID:       student.CityID,
 		CityName:     city.Name,
-		TotalCredits: student.TotalCredits,
+		TotalCredits: student.Credits,
 	}
 
 	return
