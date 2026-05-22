@@ -1,0 +1,26 @@
+package student
+
+import (
+	"StudentManagement/internal/response"
+	"net/http"
+
+	"StudentManagement/internal/logic/student"
+	"StudentManagement/internal/svc"
+	"StudentManagement/internal/types"
+	"github.com/zeromicro/go-zero/rest/httpx"
+)
+
+// 获取学生信息接口
+func GetStudentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		var req types.GetStudentReq
+		if err := httpx.Parse(r, &req); err != nil {
+			httpx.ErrorCtx(r.Context(), w, err)
+			return
+		}
+
+		l := student.NewGetStudentLogic(r.Context(), svcCtx)
+		resp, err := l.GetStudent(&req)
+		response.HttpResponse(r, w, resp, err)
+	}
+}

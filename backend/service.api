@@ -1,0 +1,9 @@
+syntax = "v1"
+
+import (
+	"api/auth.api"
+	"api/student.api"
+	"api/teacher.api"
+	"api/admin.api"
+)
+

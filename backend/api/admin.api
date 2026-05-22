@@ -1,0 +1,719 @@
+syntax = "v1"
+
+type CreateDepartmentReq {
+	AdminID int64  `json:"admin_id"` // 管理员ID
+	Name    string `json:"name"` // 部门名称
+}
+
+type UpdateDepartmentReq {
+	AdminID      int64  `json:"admin_id"` // 管理员ID
+	DepartmentID int64  `json:"department_id"` // 部门ID
+	Name         string `json:"name"` // 部门名称
+}
+
+type GetDepartmentReq {
+	AdminID      int64 `form:"admin_id"` // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 部门ID
+}
+
+type GetDepartmentListReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type DeleteDepartmentReq {
+	AdminID      int64 `form:"admin_id"` // 管理员ID
+	DepartmentID int64 `form:"department_id"` // 部门ID
+}
+
+type GetDepartmentListResp {
+	List []DepartmentListItem `json:"list"` // 部门列表
+}
+
+type DepartmentListItem {
+	ID   int64  `json:"id"` // 部门ID
+	Name string `json:"name"` // 部门名称
+}
+
+type GetDepartmentResp {
+	ID   int64  `json:"id"` // 部门ID
+	Name string `json:"name"` // 部门名称
+}
+
+// 班级相关
+type CreateClassReq {
+	AdminID      int64  `json:"admin_id"` // 管理员ID
+	Name         string `json:"name"` // 班级名称
+	DepartmentID int64  `json:"department_id"` // 所属专业ID
+}
+
+type UpdateClassReq {
+	AdminID      int64  `json:"admin_id"` // 管理员ID
+	ClassID      int64  `json:"class_id"` // 班级ID
+	Name         string `json:"name"` // 班级名称
+	DepartmentID int64  `json:"department_id"` // 所属专业ID
+}
+
+type GetClassReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID
+}
+
+type GetClassListReq {
+	AdminID      int64 `form:"admin_id"` // 管理员ID
+}
+
+type DeleteClassReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ClassID int64 `form:"class_id"` // 班级ID
+}
+
+type ClassListItem {
+	ID           int64  `json:"id"` // 班级ID
+	Name         string `json:"name"` // 班级名称
+	DepartmentID int64  `json:"department_id"` // 所属专业ID
+}
+
+type GetClassListResp {
+	List []ClassListItem `json:"list"` // 班级列表
+}
+
+type GetClassResp {
+	ID           int64  `json:"id"` // 班级ID
+	Name         string `json:"name"` // 班级名称
+	DepartmentID int64  `json:"department_id"` // 所属专业ID
+}
+
+// 学生相关
+type CreateStudentReq {
+	AdminID   int64  `json:"admin_id"` // 管理员ID
+	StudentID string `json:"student_id"` // 学号
+	Password  string `json:"password,optional"` // 密码
+	Name      string `json:"name"` // 姓名
+	Gender    string `json:"gender"` // 性别
+	Age       int    `json:"age"` // 年龄
+	CityID    int64  `json:"city_id"` // 城市ID
+	ClassID   int64  `json:"class_id"` // 班级ID
+}
+
+type UpdateStudentByAdminReq {
+	AdminID int64  `json:"admin_id"` // 管理员ID
+	ID      int64  `json:"id"` // 学生表主键
+	Name    string `json:"name"` // 姓名
+	Gender  string `json:"gender"` // 性别
+	Age     int    `json:"age"` // 年龄
+	CityID  int64  `json:"city_id"` // 城市ID
+	ClassID int64  `json:"class_id"` // 班级ID
+}
+
+type GetStudentByAdminReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 学生表主键
+}
+
+type GetStudentListReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type DeleteStudentReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 学生表主键
+}
+
+type StudentListItem {
+	ID        int64  `json:"id"` // 学生表主键
+	StudentID string `json:"student_id"` // 学号
+	Name      string `json:"name"` // 姓名
+	Gender    string `json:"gender"` // 性别
+	Age       int64    `json:"age"` // 年龄
+	CityID    int64  `json:"city_id"` // 城市ID
+	ClassID   int64  `json:"class_id"` // 班级ID
+}
+
+type GetStudentListResp {
+	List []StudentListItem `json:"list"` // 学生列表
+}
+
+type GetStudentByAdminResp {
+	ID        int64  `json:"id"` // 学生表主键
+	StudentID string `json:"student_id"` // 学号
+	Name      string `json:"name"` // 姓名
+	Gender    string `json:"gender"` // 性别
+	Age       int64    `json:"age"` // 年龄
+	CityID    int64  `json:"city_id"` // 城市ID
+	ClassID   int64  `json:"class_id"` // 班级ID
+}
+
+// 教师相关
+type CreateTeacherReq {
+	AdminID   int64  `json:"admin_id"` // 管理员ID
+	TeacherID string `json:"teacher_id"` // 教师工号
+	Password  string `json:"password"` // 密码
+	Name      string `json:"name"` // 姓名
+	Gender    string `json:"gender"` // 性别
+	Age       int    `json:"age"` // 年龄
+	Title     string `json:"title"` // 职称
+	Phone     string `json:"phone"` // 联系电话
+}
+
+type UpdateTeacherReq {
+	AdminID int64  `json:"admin_id"` // 管理员ID
+	ID      int64  `json:"id"` // 教师表主键
+	Name    string `json:"name"` // 姓名
+	Gender  string `json:"gender"` // 性别
+	Age     int    `json:"age"` // 年龄
+	Title   string `json:"title"` // 职称
+	Phone   string `json:"phone"` // 联系电话
+	IsAdmin bool   `json:"is_admin"` // 是否管理员
+}
+
+type GetTeacherByAdminReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 教师表主键
+}
+
+type GetTeacherListReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type DeleteTeacherReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 教师表主键
+}
+
+type TeacherListItem {
+	ID        int64  `json:"id"` // 教师表主键
+	TeacherID string `json:"teacher_id"` // 教师工号
+	Name      string `json:"name"` // 姓名
+	Gender    string `json:"gender"` // 性别
+	Age       int    `json:"age"` // 年龄
+	Title     string `json:"title"` // 职称
+	Phone     string `json:"phone"` // 联系电话
+	IsAdmin   bool   `json:"is_admin"` // 是否管理员
+}
+
+type GetTeacherListResp {
+	List []TeacherListItem `json:"list"` // 教师列表
+}
+
+type GetTeacherByAdminResp {
+	ID        int64  `json:"id"` // 教师表主键
+	TeacherID string `json:"teacher_id"` // 教师工号
+	Name      string `json:"name"` // 姓名
+	Gender    string `json:"gender"` // 性别
+	Age       int    `json:"age"` // 年龄
+	Title     string `json:"title"` // 职称
+	Phone     string `json:"phone"` // 联系电话
+	IsAdmin   bool   `json:"is_admin"` // 是否管理员
+}
+
+// 课程相关
+type CreateCourseReq {
+	AdminID    int64   `json:"admin_id"` // 管理员ID
+	Name       string  `json:"name"` // 课程名称
+	SchoolYear int64     `json:"school_year"` // 开课年份
+	Semester   string  `json:"semester"` // 开课学期
+	Hours      int64     `json:"hours"` // 学时
+	Credit     float64 `json:"credit"` // 学分
+	ClassID    int64   `json:"class_id"` // 归属班级
+	ExamType   string  `json:"exam_type"` // 考核方式
+}
+
+type UpdateCourseReq {
+	AdminID    int64   `json:"admin_id"` // 管理员ID
+	ID         int64   `json:"id"` // 课程ID
+	Name       string  `json:"name"` // 课程名称
+	SchoolYear int64     `json:"school_year"` // 开课年份
+	Semester   string  `json:"semester"` // 开课学期
+	Hours      int64     `json:"hours"` // 学时
+	Credit     float64 `json:"credit"` // 学分
+	ClassID    int64   `json:"class_id"` // 归属班级
+	ExamType   string  `json:"exam_type"` // 考核方式
+}
+
+type GetCourseReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 课程ID
+}
+
+type GetCourseListReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type DeleteCourseReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 课程ID
+}
+
+type CourseListItem {
+	ID         int64   `json:"id"` // 课程ID
+	Name       string  `json:"name"` // 课程名称
+	SchoolYear int64     `json:"school_year"` // 开课年份
+	Semester   string  `json:"semester"` // 开课学期
+	Hours      int64     `json:"hours"` // 学时
+	Credit     float64 `json:"credit"` // 学分
+	ClassID    int64   `json:"class_id"` // 归属班级
+	ExamType   string  `json:"exam_type"` // 考核方式
+}
+
+type GetClassCourseListReq {
+	AdminID    int64  `form:"admin_id"` // 管理员ID
+	ClassID    int64  `form:"class_id"` // 班级ID
+	SchoolYear int64    `form:"school_year"` // 学年，可选
+	Semester   int64 `form:"semester"` // 学期，可选
+}
+
+type GetTeacherCourseListReq {
+	AdminID    int64  `form:"admin_id"` // 管理员ID
+	TeacherID  string `form:"teacher_id"` // 教师工号
+	SchoolYear int64    `form:"school_year"` // 学年，可选
+	Semester   int64 `form:"semester"` // 学期，可选
+}
+
+type GetCourseListResp {
+	List []GetCourseListItem `json:"list"` // 课程列表
+}
+
+type GetCoursesResp {
+	List []CourseListItem `json:"list"` // 课程列表
+}
+
+type GetCourseListItem {
+	CourseID   int64         `json:"course_id"`
+	CourseName string        `json:"course_name"`
+	ClassID    int64         `json:"class_id"`
+	ClassName  string        `json:"class_name"`
+	Credits    float64       `json:"credits"`
+	SchoolYear int64         `json:"school_year"`
+	Semester   int64         `json:"semester"`
+	Hours      int64         `json:"hours"`
+	ExamType   string        `json:"exam_type"`
+	Teachers   []TeacherItem `json:"teachers"`
+}
+
+type TeacherItem{
+	TeacherID int64 `json:"teacher_id"` // 教师工号
+	TeacherName string `json:"teacher_name"` // 教师姓名
+}
+
+type GetCourseByAdminResp {
+	ID         int64   `json:"id"` // 课程ID
+	Name       string  `json:"name"` // 课程名称
+	SchoolYear int64     `json:"school_year"` // 开课年份
+	Semester   string  `json:"semester"` // 开课学期
+	Hours      int64     `json:"hours"` // 学时
+	Credit     float64 `json:"credit"` // 学分
+	ClassID    int64   `json:"class_id"` // 归属班级
+	ExamType   string  `json:"exam_type"` // 考核方式
+}
+
+// 成绩相关
+type CreateScoreReq {
+	AdminID   int64   `json:"admin_id"` // 管理员ID
+	StudentID string  `json:"student_id"` // 学号
+	CourseID  int64   `json:"course_id"` // 课程ID
+	Score     float64 `json:"score"` // 分数
+}
+
+type UpdateScoreReq {
+	AdminID int64   `json:"admin_id"` // 管理员ID
+	ID      int64   `json:"id"` // 成绩表主键
+	Score   float64 `json:"score"` // 分数
+}
+
+type GetScoreReq {
+	AdminID int64 `json:"admin_id"` // 管理员ID
+	ID      int64 `json:"id"` // 成绩表主键
+}
+
+type GetScoreListReq {
+	AdminID   int64  `form:"admin_id"` // 管理员ID
+}
+
+type DeleteScoreReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 成绩表主键
+}
+
+type ScoreListItem {
+	ID        int64   `json:"id"` // 成绩表主键
+	StudentID string  `json:"student_id"` // 学号
+	CourseID  int64   `json:"course_id"` // 课程ID
+	Score     float64 `json:"score"` // 分数
+}
+
+type GetScoreListResp {
+	List []ScoreListItem `json:"list"` // 成绩列表
+}
+
+type GetScoreResp {
+	ID        int64   `json:"id"` // 成绩表主键
+	StudentID string  `json:"student_id"` // 学号
+	CourseID  int64   `json:"course_id"` // 课程ID
+	Score     float64 `json:"score"` // 分数
+}
+
+// 授课相关
+type CreateTeachingReq {
+	AdminID   int64  `json:"admin_id"` // 管理员ID
+	TeacherID string `json:"teacher_id"` // 教师工号
+	CourseID  int64  `json:"course_id"` // 课程ID
+}
+
+type UpdateTeachingReq {
+	AdminID   int64  `json:"admin_id"` // 管理员ID
+	ID        int64  `json:"id"` // 授课表主键
+	TeacherID string `json:"teacher_id"` // 教师工号
+	CourseID  int64  `json:"course_id"` // 课程ID
+}
+
+type GetTeachingReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 授课表主键
+}
+
+type GetTeachingListReq {
+	AdminID   int64  `form:"admin_id"` // 管理员ID
+}
+
+type DeleteTeachingReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"id"` // 授课表主键
+}
+
+type TeachingListItem {
+	ID        int64  `json:"id"` // 授课表主键
+	TeacherID string `json:"teacher_id"` // 教师工号
+	CourseID  int64  `json:"course_id"` // 课程ID
+}
+
+type GetTeachingListResp {
+	List []TeachingListItem `json:"list"` // 授课列表
+}
+
+type GetTeachingResp {
+	ID        int64  `json:"id"` // 授课表主键
+	TeacherID string `json:"teacher_id"` // 教师工号
+	CourseID  int64  `json:"course_id"` // 课程ID
+}
+
+type GetProvinceListReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type GetProvinceListResp {
+	Provinces []ProvinceItem `json:"provinces"` // 省份列表
+}
+
+type ProvinceItem {
+	ID   int64  `json:"id"` // 省份ID
+	Name string `json:"name"` // 省份名称
+}
+
+type GetCityListReq {
+	AdminID    int64 `form:"admin_id"` // 管理员ID
+}
+
+type GetCityListResp {
+	Cities []CityItem `json:"cities"` // 城市列表
+}
+
+
+
+type CityItem {
+	ID         int64  `json:"id"` // 城市ID
+	Name       string `json:"name"` // 城市名称
+	ProvinceID int64  `json:"province_id"` // 所属省份ID
+}
+
+type GetCourseScoreDistributionReq {
+	AdminID    int64 `form:"admin_id"` // 管理员ID
+	CourseID   int64 `form:"course_id"` // 课程ID
+	SchoolYear int64   `form:"school_year"` // 学年
+}
+
+type GetCourseScoreDistributionResp {
+	Distribution []ScoreDistributionItem `json:"distribution"` // 成绩分布
+}
+
+type ScoreDistributionItem {
+	ScoreRange string `json:"score_range"` // 分数范围
+	Count      int64  `json:"count"` // 该分数范围内的学生数量
+}
+
+type GetGpaRankReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+	ID      int64 `form:"department_id"` // 对象ID
+	Type    int64 `form:"type"` // 排名类型 1:专业 2:班级
+}
+
+type GetGPARankResp {
+	Rank []GPARankItem `json:"rank"` // GPA排名
+}
+
+type GPARankItem {
+	Rank        int64   `json:"rank"` // 排名
+	StudentID   string  `json:"student_id"` // 学生ID
+	StudentName string  `json:"student_name"` // 学生姓名
+	ClassID     int64   `json:"class_id"` // 班级ID
+	ClassName   string  `json:"class_name"` // 班级名称
+	GPA         float64 `json:"gpa"` // 平均GPA
+}
+
+type GetAvgScoreReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type GetAvgScoreResp {
+	AvgScores []GetAvgScoreItem `json:"avg_scores"` // 平均成绩列表
+}
+
+type GetAvgScoreItem{
+	CourseID   int64   `json:"course_id"` // 课程ID
+	CourseName string  `json:"course_name"` // 课程名称
+	SchoolYear int64   `json:"school_year"` // 学年
+	AvgScore   float64 `json:"avg_score"` // 平均成绩
+}
+
+type GetCourseAllStudentScoreReq {
+	AdminID    int64  `form:"admin_id"` // 管理员ID
+	CourseName string `form:"course_name"` // 课程名称
+	SchoolYear int64  `form:"school_year"` // 学年
+}
+
+type GetCourseAllStudentScoreResp {
+	Scores []StudentScoreItem `json:"scores"` // 学生成绩列表
+}
+
+type StudentScoreItem {
+	StudentID   int64  `json:"student_id"` // 学号
+	StudentName string  `json:"student_name"` // 学生姓名
+	CourseName  string  `json:"course_name"` // 课程名称
+	Semester    string  `json:"semester"` // 学期
+	ClassName   string  `json:"class_name"` // 班级名称
+	TeacherName string  `json:"teacher_name"` // 教师姓名
+	Score       float64 `json:"score"` // 分数
+}
+
+type GetTeacherStatisticsReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type GetTeacherStatisticsResp {
+	List []GetTeacherStatisticsItem `json:"list"` // 教师授课统计列表
+}
+
+type GetTeacherStatisticsItem {
+	TeacherID    int64  `json:"teacher_id"` // 教师工号
+	TeacherName  string  `json:"teacher_name"` // 教师姓名
+	CourseID     int64   `json:"course_id"` // 课程ID
+	CourseName   string  `json:"course_name"` // 课程名称
+	SchoolYear   int64   `json:"school_year"` // 学年
+	Semester     string  `json:"semester"` // 学期
+	StudentCount int64   `json:"student_count"` // 学生数
+	AvgScore     float64 `json:"avg_score"` // 平均成绩
+}
+
+type GetCityStudentCountReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type GetCityStudentCountResp {
+	List []GetCityStudentCountItem `json:"list"` // 各生源地学生数量列表
+}
+
+type GetCityStudentCountItem {
+	ProvinceID   int64  `json:"province_id"` // 省份ID
+	ProvinceName string `json:"province_name"` // 省份名称
+	CityID       int64  `json:"city_id"` // 城市ID
+	CityName     string `json:"city_name"` // 城市名称
+	StudentCount int64  `json:"student_count"` // 学生数量
+}
+
+type GetCityGpaTopTenCountReq {
+	AdminID int64 `form:"admin_id"` // 管理员ID
+}
+
+type GetCityGpaTopTenCountResp {
+	List []GetCityGpaTopTenCountItem `json:"list"` // 各生源地在各专业绩点前十的数量列表
+}
+
+type GetCityGpaTopTenCountItem {
+	ProvinceName   string `json:"province_name"` // 省份名称
+	DepartmentName string `json:"department_name"` // 专业名称
+	TopTenCount    int64  `json:"top_ten_count"` // 前十名数量
+}
+
+@server (
+	group:     admin
+	prefix:    /api
+	responder: RESTful
+)
+service StudentManagement {
+	@doc "创建部门接口"
+	@handler CreateDepartment
+	post /admin/department (CreateDepartmentReq)
+
+	@doc "更新部门接口"
+	@handler UpdateDepartment
+	put /admin/department (UpdateDepartmentReq)
+
+	@doc "获取部门信息接口"
+	@handler GetDepartment
+	get /admin/department (GetDepartmentReq) returns (GetDepartmentResp)
+
+	@doc "获取部门列表接口"
+	@handler GetDepartmentList
+	get /admin/departments (GetDepartmentListReq) returns (GetDepartmentListResp)
+
+	@doc "删除部门接口"
+	@handler DeleteDepartment
+	delete /admin/department (DeleteDepartmentReq)
+
+	@doc "创建班级接口"
+	@handler CreateClass
+	post /admin/class (CreateClassReq)
+
+	@doc "更新班级接口"
+	@handler UpdateClass
+	put /admin/class (UpdateClassReq)
+
+	@doc "获取班级信息接口"
+	@handler GetClass
+	get /admin/class (GetClassReq) returns (GetClassResp)
+
+	@doc "获取班级列表接口"
+	@handler GetClassList
+	get /admin/classes (GetClassListReq) returns (GetClassListResp)
+
+	@doc "删除班级接口"
+	@handler DeleteClass
+	delete /admin/class (DeleteClassReq)
+
+	@doc "创建学生接口"
+	@handler CreateStudent
+	post /admin/student (CreateStudentReq)
+
+	@doc "更新学生接口"
+	@handler UpdateStudent
+	put /admin/student (UpdateStudentByAdminReq)
+
+	@doc "获取学生信息接口"
+	@handler GetStudent
+	get /admin/student (GetStudentByAdminReq) returns (GetStudentByAdminResp)
+
+	@doc "获取学生列表接口"
+	@handler GetStudentList
+	get /admin/students (GetStudentListReq) returns (GetStudentListResp)
+
+	@doc "删除学生接口"
+	@handler DeleteStudent
+	delete /admin/student (DeleteStudentReq)
+
+	@doc "创建教师接口"
+	@handler CreateTeacher
+	post /admin/teacher (CreateTeacherReq)
+
+	@doc "更新教师接口"
+	@handler UpdateTeacher
+	put /admin/teacher (UpdateTeacherReq)
+
+	@doc "获取教师信息接口"
+	@handler GetTeacher
+	get /admin/teacher (GetTeacherByAdminReq) returns (GetTeacherByAdminResp)
+
+	@doc "获取教师列表接口"
+	@handler GetTeacherList
+	get /admin/teachers (GetTeacherListReq) returns (GetTeacherListResp)
+
+	@doc "删除教师接口"
+	@handler DeleteTeacher
+	delete /admin/teacher (DeleteTeacherReq)
+
+	@doc "创建课程接口"
+	@handler CreateCourse
+	post /admin/course (CreateCourseReq)
+
+	@doc "更新课程接口"
+	@handler UpdateCourse
+	put /admin/course (UpdateCourseReq)
+
+	@doc "获取课程信息接口"
+	@handler GetCourse
+	get /admin/course (GetCourseReq) returns (GetCourseByAdminResp)
+
+	@doc "获取课程列表接口"
+	@handler GetCourseList
+	get /admin/courses (GetCourseListReq) returns (GetCoursesResp)
+
+	@doc "删除课程接口"
+	@handler DeleteCourse
+	delete /admin/course (DeleteCourseReq)
+
+	@doc "创建授课接口"
+	@handler CreateTeaching
+	post /admin/teaching (CreateTeachingReq)
+
+	@doc "更新授课接口"
+	@handler UpdateTeaching
+	put /admin/teaching (UpdateTeachingReq)
+
+	@doc "获取授课信息接口"
+	@handler GetTeaching
+	get /admin/teaching (GetTeachingReq) returns (GetTeachingResp)
+
+	@doc "获取授课列表接口"
+	@handler GetTeachingList
+	get /admin/teachings (GetTeachingListReq) returns (GetTeachingListResp)
+
+	@doc "删除授课接口"
+	@handler DeleteTeaching
+	delete /admin/teaching (DeleteTeachingReq)
+
+	@doc "获取省份列表接口"
+	@handler GetProvinceList
+	get /admin/provinces (GetProvinceListReq) returns (GetProvinceListResp)
+
+	@doc "获取城市列表接口"
+	@handler GetCityList
+	get /admin/cities (GetCityListReq) returns (GetCityListResp)
+
+	@doc "获取成绩列表接口"
+	@handler GetScoreList
+	get /admin/scores (GetScoreListReq) returns (GetScoreListResp)
+
+	@doc "获取课程分数分布接口"
+	@handler GetCourseScoreDistribution
+	get /admin/course/score/distribution (GetCourseScoreDistributionReq) returns (GetCourseScoreDistributionResp)
+
+	@doc "获取GPA排名接口(专业/班级)"
+	@handler GetDepartmentGpaRank
+	get /admin/department/gpa/rank (GetGpaRankReq) returns (GetGPARankResp)
+
+	@doc "获取每门课程平均成绩接口"
+	@handler GetAvgScore
+	get /admin/avg/score (GetAvgScoreReq) returns (GetAvgScoreResp)
+
+	@doc "获取某学年某个相同课程名的课程的所有学生成绩总览"
+	@handler GetCourseAllStudentScore
+	get /admin/course/student/score (GetCourseAllStudentScoreReq) returns (GetCourseAllStudentScoreResp)
+
+	@doc "获取班级的课程列表"
+	@handler GetClassCourseList
+	get /admin/class/course (GetClassCourseListReq) returns (GetCourseListResp)
+
+	@doc "获取教师教授的课程列表"
+	@handler GetTeacherCourseList
+	get /admin/teacher/course (GetTeacherCourseListReq) returns (GetCourseListResp)
+
+	@doc "获取教师授课统计"
+	@handler GetTeacherStatistics
+	get /admin/teacher/statistics (GetTeacherStatisticsReq) returns (GetTeacherStatisticsResp)
+
+	@doc "各生源地招收学生数量"
+	@handler GetCityStudentCount
+	get /admin/city/student/count (GetCityStudentCountReq) returns (GetCityStudentCountResp)
+
+	@doc "获取各生源地在各专业绩点前十的数量"
+	@handler GetCityGpaTopTenCount
+	get /admin/city/gpa/top/ten/count (GetCityGpaTopTenCountReq) returns (GetCityGpaTopTenCountResp)
+}

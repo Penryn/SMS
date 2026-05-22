@@ -1,0 +1,23 @@
+syntax = "v1"
+
+type LoginReq {
+	Username string `json:"username"` // 用户名
+	Password string `json:"password"` // 密码
+	UserType int64  `json:"user_type"` // 用户类型 1:学生 2:教师 3:管理员
+}
+
+type LoginResp {
+	Id       int64 `json:"id"` // 用户ID
+	UserType int64 `json:"user_type"` // 用户类型 1:学生 2:教师 3:管理员
+}
+
+@server (
+	group:     auth
+	prefix:    /api
+	responder: RESTful
+)
+service StudentManagement {
+	@doc "用户登录接口"
+	@handler Login
+	post /login (LoginReq) returns (LoginResp)
+}
